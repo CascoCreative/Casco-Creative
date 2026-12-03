@@ -172,7 +172,7 @@
   gsap.timeline({ scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: 1 } })
     .fromTo('.about__orbit', { rotate: -90 }, { rotate: 200, ease: 'none' }, 0)
     .fromTo('.about__orbit--2', { rotate: 60 }, { rotate: -240, ease: 'none' }, 0)
-    .fromTo('.about__mark img', { y: 60, rotate: -25 }, { y: -60, rotate: 15, ease: 'none' }, 0);
+    .fromTo('.coin-wrap', { y: 60 }, { y: -60, ease: 'none', force3D: true }, 0);
   gsap.from('.about__mark', { scale: .6, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.about__mark', start: 'top 85%' } });
 
   /* ---------- Pricing ---------- */
