@@ -155,9 +155,9 @@ html:not(.js) .marquee__track { animation: marquee 40s linear infinite; }
 .about { overflow: hidden; }
 .about__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: center; }
 .about__mark { position: relative; display: grid; place-items: center; aspect-ratio: 1; }
-/* A solid 3D "C" spins in place: stacked edge layers give it thickness */
+/* The logo mark spins as one solid 3D shape: stacked edge layers give it thickness */
 .about__mark { perspective: 1100px; }
-.coin-wrap { position: relative; width: 44%; aspect-ratio: 1; transform-style: preserve-3d; will-change: transform; }
+.coin-wrap { position: relative; width: 44%; aspect-ratio: 245 / 256; transform-style: preserve-3d; will-change: transform; }
 .coin { position: absolute; inset: 0; transform-style: preserve-3d; animation: coinspin 9s linear infinite; }
 .coin img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .coin__face { transform: translateZ(12px); }
