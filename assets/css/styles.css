@@ -155,14 +155,14 @@ html:not(.js) .marquee__track { animation: marquee 40s linear infinite; }
 .about { overflow: hidden; }
 .about__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; align-items: center; }
 .about__mark { position: relative; display: grid; place-items: center; aspect-ratio: 1; }
-/* Logo spins as a 3D coin: stacked copies give it thickness */
+/* A solid 3D "C" spins in place: stacked edge layers give it thickness */
 .about__mark { perspective: 1100px; }
-.coin-wrap { position: relative; width: 44%; aspect-ratio: 245 / 256; transform-style: preserve-3d; will-change: transform; }
+.coin-wrap { position: relative; width: 44%; aspect-ratio: 1; transform-style: preserve-3d; will-change: transform; }
 .coin { position: absolute; inset: 0; transform-style: preserve-3d; animation: coinspin 9s linear infinite; }
 .coin img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.coin__face { transform: translateZ(10px); }
-.coin__layer { transform: translateZ(var(--z)); filter: brightness(.62); }
-.coin__back { transform: translateZ(-10px) rotateY(180deg); }
+.coin__face { transform: translateZ(12px); }
+.coin__layer { transform: translateZ(var(--z)); }
+.coin__back { transform: translateZ(-12px) rotateY(180deg) scaleX(-1); }
 @keyframes coinspin { to { transform: rotateY(360deg); } }
 .about__orbit { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--navy-line); }
 .about__orbit::before { content: ""; position: absolute; top: 50%; left: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 14px var(--teal); }
