@@ -135,33 +135,8 @@
           <div class="about__orbit"></div>
           <div class="about__orbit about__orbit--2"></div>
           <div class="coin-wrap">
-            <div class="coin">
-              <img class="coin__back" src="assets/img/mark-light.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-11px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-10px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-9px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-8px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-7px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-6px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-5px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-4px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-3px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-2px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:-1px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:0px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:1px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:2px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:3px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:4px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:5px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:6px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:7px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:8px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:9px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:10px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__layer" style="--z:11px" src="assets/img/mark-edge.webp" alt="" width="245" height="256">
-              <img class="coin__face" src="assets/img/mark-light.webp" alt="" width="245" height="256">
-            </div>
+            <img class="coin__fallback" src="assets/img/mark-light.webp" alt="" width="245" height="256" loading="lazy">
+            <canvas class="coin__canvas"></canvas>
           </div>
         </div>
         <div class="about__text">
@@ -370,5 +345,6 @@
   <script src="assets/js/vendor/gsap.min.js"></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/logo3d.js"></script>
 </body>
 </html>
