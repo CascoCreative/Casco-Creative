@@ -6,9 +6,6 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
   /* ---------- Basics that work with or without animation ---------- */
-  const clock = $('#clock');
-  const tick = () => { clock.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }); };
-  tick(); setInterval(tick, 15000);
   $('#year').textContent = new Date().getFullYear();
 
   // Mobile menu
@@ -29,7 +26,7 @@
     if (!target) return;
     e.preventDefault();
     if (!menu.hidden) setMenu(false);
-    const y = id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY - (id === '#work' ? 0 : 76);
+    const y = id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY - (id === '#demos' ? 0 : 76);
     scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
@@ -81,6 +78,7 @@
     $$('.ring--outer, .ring--mid, .ring--inner').forEach(r => r.style.strokeDasharray = r.classList.contains('ring--mid') ? '80 100' : '68 100');
     $$('.sw').forEach(w => w.style.opacity = 1);
     if (!window.gsap) $('.marquee__track').style.animation = 'marquee 40s linear infinite';
+    $$('.bl-fill').forEach(el => el.style.clipPath = 'none');
     return;
   }
 
@@ -96,7 +94,7 @@
     .to('.ring--outer', { strokeDasharray: '66 100', duration: 2.2 }, 0)
     .to('.ring--mid', { strokeDasharray: '80 100', duration: 2.2 }, .12)
     .to('.ring--inner', { strokeDasharray: '78 100', duration: 2.2 }, .24)
-    .from('.hero__rings-inner', { scale: .7, rotate: -40, opacity: 0, duration: 2.4 }, 0)
+    .from('.hero__rings-inner', { scale: .7, rotate: -40, opacity: 0, duration: 2.4, force3D: true }, 0)
     .from('.hero__title .c', { yPercent: 115, rotate: 8, duration: 1.2, stagger: .022 }, .1)
     .from('.hero__status', { y: 20, opacity: 0, duration: 1 }, .3)
     .from('.hero__lead', { y: 24, opacity: 0, duration: 1.1 }, .6)
@@ -120,29 +118,8 @@
     gsap.set(loader, { clipPath: 'inset(0 0 0% 0)' });
   }
 
-  /* ---------- Cursor, background glow, magnetic buttons ---------- */
+  /* ---------- Pricing cards tilt and glow under the mouse ---------- */
   if (fine) {
-    const cur = $('.cursor'), dot = $('.cursor__dot'), ring = $('.cursor__ring');
-    const dx = gsap.quickTo(dot, 'x', { duration: .1 }), dy = gsap.quickTo(dot, 'y', { duration: .1 });
-    const rx = gsap.quickTo(ring, 'x', { duration: .45, ease: 'power3' }), ry = gsap.quickTo(ring, 'y', { duration: .45, ease: 'power3' });
-    const tiltX = gsap.quickTo('.hero__rings-inner', 'rotationY', { duration: 1.2, ease: 'power3' });
-    const tiltY = gsap.quickTo('.hero__rings-inner', 'rotationX', { duration: 1.2, ease: 'power3' });
-    const bg = document.documentElement;
-    addEventListener('mousemove', e => {
-      dx(e.clientX); dy(e.clientY); rx(e.clientX); ry(e.clientY);
-      bg.style.setProperty('--mx', e.clientX + 'px'); bg.style.setProperty('--my', e.clientY + 'px');
-      tiltX((e.clientX / innerWidth - .5) * 22); tiltY(-(e.clientY / innerHeight - .5) * 22);
-    });
-    $$('a, button, input, textarea, select, .tilt').forEach(el => {
-      el.addEventListener('mouseenter', () => cur.classList.add('is-hover'));
-      el.addEventListener('mouseleave', () => cur.classList.remove('is-hover'));
-    });
-    $$('.magnet').forEach(b => {
-      const mx = gsap.quickTo(b, 'x', { duration: .5, ease: 'elastic.out(1,.4)' }), my = gsap.quickTo(b, 'y', { duration: .5, ease: 'elastic.out(1,.4)' });
-      b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .3); my((e.clientY - r.top - r.height / 2) * .4); });
-      b.addEventListener('mouseleave', () => { mx(0); my(0); });
-    });
-    // Pricing cards tilt toward the cursor
     $$('.tilt').forEach(card => {
       const tx = gsap.quickTo(card, 'rotationY', { duration: .6, ease: 'power3' }), ty = gsap.quickTo(card, 'rotationX', { duration: .6, ease: 'power3' });
       card.addEventListener('mousemove', e => {
@@ -163,28 +140,23 @@
     nav.classList.toggle('is-hidden', s.direction === 1 && scrollY > 400 && menu.hidden);
   } });
 
-  // Menu highlights the section on screen
-  const links = $$('.nav__links a');
-  ['about', 'services', 'work', 'contact'].forEach(id => ST.create({
-    trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
-    onToggle: s => s.isActive && links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id))
-  }));
-
   // Hero: rings swell and turn, text lifts away as you scroll
   gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } })
-    .to('.hero__rings svg', { rotate: 50, scale: 1.25, ease: 'none' }, 0)
+    .to('.hero__rings-scroll', { rotate: 50, scale: 1.25, ease: 'none', force3D: true }, 0)
     .to('.hero__content', { y: -120, opacity: 0, ease: 'none' }, 0);
 
   // Marquee: loops, speeds up and flips direction with your scrolling
   const mq = gsap.to('.marquee__track', { xPercent: -50, duration: 40, ease: 'none', repeat: -1 });
-  const skew = gsap.quickTo('.marquee span', 'skewX', { duration: .4, ease: 'power3' });
+  const skew = gsap.quickTo('.marquee__track', 'skewX', { duration: .4, ease: 'power3' });
+  const speed = { v: 1 };
+  const setSpeed = gsap.quickTo(speed, 'v', { duration: .25, onUpdate: () => mq.timeScale(speed.v) });
   let settle;
   ST.create({ start: 0, end: 'max', onUpdate: s => {
     const v = s.getVelocity();
-    gsap.to(mq, { timeScale: gsap.utils.clamp(-6, 6, s.direction * (1 + Math.abs(v) / 300)), duration: .2, overwrite: true });
+    setSpeed(gsap.utils.clamp(-6, 6, s.direction * (1 + Math.abs(v) / 300)));
     skew(gsap.utils.clamp(-12, 12, v / -150));
     clearTimeout(settle);
-    settle = setTimeout(() => { gsap.to(mq, { timeScale: s.direction, duration: 1.2, overwrite: true }); skew(0); }, 150);
+    settle = setTimeout(() => { gsap.to(speed, { v: s.direction, duration: 1.2, overwrite: true, onUpdate: () => mq.timeScale(speed.v) }); skew(0); }, 150);
   } });
 
   // Headings: words rise out of a mask
@@ -215,26 +187,35 @@
     onUpdate: s => steps.forEach((li, i) => li.classList.toggle('is-on', s.progress >= i / steps.length + .02)) } });
   gsap.from('.steps li', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
 
-  /* ---------- Work: sideways scroll on desktop, tilt-in on phones ---------- */
+  /* ---------- Demo sites: sideways scroll on desktop, slide-in on phones ---------- */
   const mm = gsap.matchMedia();
   mm.add('(min-width: 961px)', () => {
     const track = $('.work__track');
     const dist = () => track.scrollWidth - innerWidth;
-    const slide = gsap.to(track, { x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.work', pin: '.work__pin', start: 'top top', end: () => '+=' + dist(), scrub: 1, invalidateOnRefresh: true } });
+    const slide = gsap.to(track, { x: () => -dist(), ease: 'none', force3D: true,
+      scrollTrigger: { trigger: '.work', pin: '.work__pin', start: 'top top', end: () => '+=' + dist(), scrub: .6, anticipatePin: 1, invalidateOnRefresh: true } });
     $$('.project').forEach(p => {
-      gsap.fromTo($('.browser', p), { rotationY: -28, scale: .86, opacity: .4 }, { rotationY: 0, scale: 1, opacity: 1, ease: 'none',
-        scrollTrigger: { trigger: p, containerAnimation: slide, start: 'left 100%', end: 'left 35%', scrub: true } });
-      gsap.from($('.project__info', p), { y: 40, opacity: 0, ease: 'none',
+      gsap.fromTo($('.browser', p), { opacity: .35, y: 50 }, { opacity: 1, y: 0, ease: 'none', force3D: true,
+        scrollTrigger: { trigger: p, containerAnimation: slide, start: 'left 100%', end: 'left 40%', scrub: true } });
+      gsap.from($('.project__info', p), { y: 40, opacity: 0, ease: 'none', force3D: true,
         scrollTrigger: { trigger: p, containerAnimation: slide, start: 'left 80%', end: 'left 45%', scrub: true } });
     });
   });
   mm.add('(max-width: 960px)', () => {
-    $$('.project').forEach(p => gsap.from($('.browser', p), { rotationX: 30, y: 80, scale: .9, opacity: 0, duration: 1.3, ease: 'expo.out', transformOrigin: '50% 100%', scrollTrigger: { trigger: p, start: 'top 85%' } }));
+    $$('.project').forEach(p => gsap.from($('.browser', p), { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 85%' } }));
   });
 
+  // Menu highlights the section on screen (set up after the pinned section so positions are right)
+  const links = $$('.nav__links a');
+  ['about', 'services', 'demos', 'contact'].forEach(id => ST.create({
+    trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
+    onToggle: s => s.isActive && links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id))
+  }));
+
   /* ---------- Contact ---------- */
-  gsap.fromTo('.contact__bigline', { x: 0 }, { x: () => -innerWidth * .45, ease: 'none', scrollTrigger: { trigger: '.contact-sec', start: 'top bottom', end: 'bottom top', scrub: 1 } });
+  // Banner fills in left to right as you scroll
+  gsap.to('.bl-fill', { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: '.contact__bigline', start: 'top 92%', end: 'top 45%', scrub: true } });
+  gsap.from('.contact__bigline', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.contact__bigline', start: 'top 92%' } });
   gsap.from('.form > *', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.form', start: 'top 80%' } });
 
   addEventListener('load', () => ST.refresh());

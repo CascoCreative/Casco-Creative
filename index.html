@@ -47,10 +47,9 @@
     <p class="loader__count"><span id="load-n">0</span>%</p>
   </div>
 
-  <!-- Fixed background: fine grid + glow that follows the cursor -->
-  <div class="bg" aria-hidden="true"><div class="bg__grid"></div><div class="bg__spot"></div></div>
+  <!-- Fixed background grid -->
+  <div class="bg" aria-hidden="true"><div class="bg__grid"></div></div>
   <div class="progress" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"><div class="cursor__ring"></div><div class="cursor__dot"></div></div>
 
   <header class="nav" id="top">
     <div class="nav__inner">
@@ -60,10 +59,11 @@
       <nav class="nav__links" aria-label="Main">
         <a href="#about">About</a>
         <a href="#services">Services &amp; pricing</a>
-        <a href="#work">Work</a>
+        <a href="#demos">Demo sites</a>
         <a href="#contact">Contact</a>
+        <a href="clients.html">Clients</a>
       </nav>
-      <a href="#contact" class="btn btn--small nav__cta magnet"><span class="btn__label" data-text="Start a project">Start a project</span></a>
+      <a href="start.html" class="btn btn--small nav__cta"><span class="btn__label" data-text="Start a project">Start a project</span></a>
       <button class="nav__toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <span></span><span></span>
       </button>
@@ -71,8 +71,10 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <a href="#about">About</a>
       <a href="#services">Services &amp; pricing</a>
-      <a href="#work">Work</a>
+      <a href="#demos">Demo sites</a>
       <a href="#contact">Contact</a>
+      <a href="clients.html">Clients</a>
+      <a href="start.html">Start a project</a>
     </div>
   </header>
 
@@ -80,23 +82,23 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero__rings" aria-hidden="true">
-        <div class="hero__rings-inner">
-          <svg viewBox="0 0 600 600">
+        <div class="hero__rings-scroll"><div class="hero__rings-inner">
+          <div class="hero__glow"></div>
+          <svg class="rl" viewBox="0 0 600 600">
             <defs>
               <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#22C3CF"/><stop offset="1" stop-color="#0F7C8C"/>
               </linearGradient>
             </defs>
-            <circle class="ring ring--trace" cx="300" cy="300" r="292" pathLength="100"/>
             <circle class="ring ring--outer" cx="300" cy="300" r="262" pathLength="100"/>
             <circle class="ring ring--mid" cx="300" cy="300" r="196" pathLength="100"/>
             <circle class="ring ring--inner" cx="300" cy="300" r="128" pathLength="100"/>
-            <circle class="ring ring--trace2" cx="300" cy="300" r="160" pathLength="100"/>
-            <g class="orbit"><circle cx="300" cy="38" r="5" class="sat"/></g>
-            <g class="orbit orbit--2"><circle cx="300" cy="104" r="3.5" class="sat"/></g>
           </svg>
-          <div class="hero__glow"></div>
-        </div>
+          <svg class="rl rl--trace" viewBox="0 0 600 600"><circle class="ring ring--trace" cx="300" cy="300" r="292" pathLength="100"/></svg>
+          <svg class="rl rl--trace2" viewBox="0 0 600 600"><circle class="ring ring--trace2" cx="300" cy="300" r="160" pathLength="100"/></svg>
+          <svg class="rl rl--orbit" viewBox="0 0 600 600"><circle cx="300" cy="38" r="5" class="sat"/></svg>
+          <svg class="rl rl--orbit2" viewBox="0 0 600 600"><circle cx="300" cy="104" r="3.5" class="sat sat--2"/></svg>
+        </div></div>
       </div>
 
       <div class="wrap hero__content">
@@ -107,11 +109,10 @@
         </h1>
         <p class="hero__lead">We work with you directly to design a site that fits how your business runs. You pick the features and the look. We keep at it until you're happy with it.</p>
         <div class="hero__actions">
-          <a href="#contact" class="btn magnet"><span class="btn__label" data-text="Start a project">Start a project</span></a>
-          <a href="#work" class="btn btn--ghost magnet"><span class="btn__label" data-text="See our work">See our work</span></a>
+          <a href="start.html" class="btn"><span class="btn__label" data-text="Start a project">Start a project</span></a>
+          <a href="#demos" class="btn btn--ghost"><span class="btn__label" data-text="See demo sites">See demo sites</span></a>
         </div>
         <div class="hero__meta">
-          <p>Maine time <span id="clock">--:--</span></p>
           <p class="hero__scroll"><span class="hero__scroll-line"></span>Scroll</p>
         </div>
       </div>
@@ -160,7 +161,7 @@
               <li class="ph">[What's included]</li>
               <li class="ph">[What's included]</li>
             </ul>
-            <a href="#contact" class="btn btn--ghost btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
+            <a href="start.html" class="btn btn--ghost btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
           </div>
 
           <div class="tier tier--pick tilt">
@@ -172,7 +173,7 @@
               <li class="ph">[What's included]</li>
               <li class="ph">[What's included]</li>
             </ul>
-            <a href="#contact" class="btn btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
+            <a href="start.html" class="btn btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
           </div>
 
           <div class="tier tilt">
@@ -184,7 +185,7 @@
               <li class="ph">[What's included]</li>
               <li class="ph">[What's included]</li>
             </ul>
-            <a href="#contact" class="btn btn--ghost btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
+            <a href="start.html" class="btn btn--ghost btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
           </div>
         </div>
 
@@ -209,13 +210,13 @@
       </div>
     </section>
 
-    <!-- WORK: pinned, scrolls sideways on desktop -->
-    <section class="work" id="work">
+    <!-- DEMO SITES: pinned, scrolls sideways on desktop -->
+    <section class="work" id="demos">
       <div class="work__pin">
         <div class="work__track">
           <div class="work__intro">
-            <h2 class="head split-lines">Recent work</h2>
-            <p class="fade-up">Three sites built start to finish. Tap any of them to see it live.</p>
+            <h2 class="head split-lines">Demo sites</h2>
+            <p class="fade-up">Three sites we built start to finish. Tap any of them to see it live.</p>
             <p class="work__hint" aria-hidden="true"><span></span>Keep scrolling</p>
           </div>
 
@@ -287,11 +288,13 @@
 
     <!-- CONTACT -->
     <section class="section section--alt contact-sec" id="contact">
-      <div class="contact__bigline" aria-hidden="true"><span>Let's build your site</span><span>Let's build your site</span></div>
+      <div class="wrap bigline-wrap" aria-hidden="true">
+        <p class="contact__bigline"><span class="bl-out">Let's build your site</span><span class="bl-fill">Let's build your site</span></p>
+      </div>
       <div class="wrap contact">
         <div class="contact__intro">
-          <h2 class="head split-lines">Start a project</h2>
-          <p class="fade-up">Tell us a little about your business and what you need. We'll get back to you soon.</p>
+          <h2 class="head split-lines">Get in touch</h2>
+          <p class="fade-up">Have a question first? Send us a message and we'll get back to you soon. Ready to go? <a class="link" href="start.html">Start a project</a></p>
           <ul class="contact__direct fade-up">
             <li><a href="mailto:ryan@cascocreative.com">ryan@cascocreative.com</a></li>
             <li><a href="tel:+12072394880">(207) 239-4880</a></li>
@@ -314,7 +317,7 @@
           </label>
           <label class="field"><span>Tell us about your project</span><textarea name="message" rows="5" required></textarea></label>
           <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="btn btn--block magnet"><span class="btn__label" data-text="Send message">Send message</span></button>
+          <button type="submit" class="btn btn--block"><span class="btn__label" data-text="Send message">Send message</span></button>
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -325,7 +328,7 @@
     <div class="wrap footer__inner">
       <img src="assets/img/logo-horizontal-light.webp" alt="Casco Creative Web Design" width="720" height="227" loading="lazy" class="footer__logo">
       <nav class="footer__links" aria-label="Footer">
-        <a href="#about">About</a><a href="#services">Services &amp; pricing</a><a href="#work">Work</a><a href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#services">Services &amp; pricing</a><a href="#demos">Demo sites</a><a href="#contact">Contact</a><a href="clients.html">Clients</a>
       </nav>
       <p class="footer__small">© <span id="year">2026</span> Casco Creative. Maine.</p>
     </div>
