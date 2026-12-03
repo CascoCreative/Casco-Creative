@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casco Creative | Web Design for Maine Businesses</title>
+  <meta name="description" content="Casco Creative builds custom websites for Maine businesses. We work with you directly, include the features you need, and keep going until you're happy with it.">
+  <meta name="theme-color" content="#0E2A3B">
+  <link rel="canonical" href="https://cascocreative.com/">
+  <meta property="og:title" content="Casco Creative | Web Design for Maine Businesses">
+  <meta property="og:description" content="Custom websites for Maine businesses, built with you from start to launch.">
+  <meta property="og:image" content="https://cascocreative.com/assets/img/og-image.jpg">
+  <meta property="og:url" content="https://cascocreative.com/">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Casco Creative",
+    "description": "Web design studio building custom websites for Maine businesses.",
+    "url": "https://cascocreative.com/",
+    "email": "ryan@cascocreative.com",
+    "telephone": "+1-207-239-4880",
+    "image": "https://cascocreative.com/assets/img/og-image.jpg",
+    "areaServed": { "@type": "State", "name": "Maine" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Loader: logo arcs draw while a counter runs to 100 -->
+  <div class="loader" aria-hidden="true">
+    <svg class="loader__mark" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" pathLength="100" class="l1"/>
+      <circle cx="60" cy="60" r="38" pathLength="100" class="l2"/>
+      <circle cx="60" cy="60" r="24" pathLength="100" class="l3"/>
+    </svg>
+    <p class="loader__count"><span id="load-n">0</span>%</p>
+  </div>
+
+  <!-- Fixed background: fine grid + glow that follows the cursor -->
+  <div class="bg" aria-hidden="true"><div class="bg__grid"></div><div class="bg__spot"></div></div>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><div class="cursor__ring"></div><div class="cursor__dot"></div></div>
+
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo" aria-label="Casco Creative home">
+        <img src="assets/img/logo-horizontal-light.webp" alt="Casco Creative Web Design" width="720" height="227">
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#services">Services &amp; pricing</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="btn btn--small nav__cta magnet"><span class="btn__label" data-text="Start a project">Start a project</span></a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#about">About</a>
+      <a href="#services">Services &amp; pricing</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__rings" aria-hidden="true">
+        <div class="hero__rings-inner">
+          <svg viewBox="0 0 600 600">
+            <defs>
+              <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#22C3CF"/><stop offset="1" stop-color="#0F7C8C"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring ring--trace" cx="300" cy="300" r="292" pathLength="100"/>
+            <circle class="ring ring--outer" cx="300" cy="300" r="262" pathLength="100"/>
+            <circle class="ring ring--mid" cx="300" cy="300" r="196" pathLength="100"/>
+            <circle class="ring ring--inner" cx="300" cy="300" r="128" pathLength="100"/>
+            <circle class="ring ring--trace2" cx="300" cy="300" r="160" pathLength="100"/>
+            <g class="orbit"><circle cx="300" cy="38" r="5" class="sat"/></g>
+            <g class="orbit orbit--2"><circle cx="300" cy="104" r="3.5" class="sat"/></g>
+          </svg>
+          <div class="hero__glow"></div>
+        </div>
+      </div>
+
+      <div class="wrap hero__content">
+        <p class="hero__status"><span class="dot" aria-hidden="true"></span> Taking new projects in Maine</p>
+        <h1 class="hero__title" aria-label="Websites built around your business.">
+          <span class="line split" aria-hidden="true">Websites built</span>
+          <span class="line split line--teal" aria-hidden="true">around your business.</span>
+        </h1>
+        <p class="hero__lead">We work with you directly to design a site that fits how your business runs. You pick the features and the look. We keep at it until you're happy with it.</p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn magnet"><span class="btn__label" data-text="Start a project">Start a project</span></a>
+          <a href="#work" class="btn btn--ghost magnet"><span class="btn__label" data-text="See our work">See our work</span></a>
+        </div>
+        <div class="hero__meta">
+          <p>Maine time <span id="clock">--:--</span></p>
+          <p class="hero__scroll"><span class="hero__scroll-line"></span>Scroll</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Casco Creative</span><i></i><span>Web design</span><i></i><span>Made in Maine</span><i></i>
+        <span>Casco Creative</span><i></i><span>Web design</span><i></i><span>Made in Maine</span><i></i>
+        <span>Casco Creative</span><i></i><span>Web design</span><i></i><span>Made in Maine</span><i></i>
+        <span>Casco Creative</span><i></i><span>Web design</span><i></i><span>Made in Maine</span><i></i>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="wrap about__grid">
+        <div class="about__mark" aria-hidden="true">
+          <div class="about__orbit"></div>
+          <div class="about__orbit about__orbit--2"></div>
+          <img src="assets/img/mark-light.webp" alt="" width="245" height="256" loading="lazy">
+        </div>
+        <div class="about__text">
+          <h2 class="head split-lines">About Casco Creative</h2>
+          <p class="about__big scrub-words">We're a Maine web design studio that works with you one on one, from the first idea to launch day.</p>
+          <p class="about__body fade-up">Every site starts with your business and what you need from it. You decide which features to include and how it should look, and we build it to fit. We work with you through every round of changes until you're satisfied with the result.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES & PRICING -->
+    <section class="section section--alt" id="services">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="head split-lines">Services &amp; pricing</h2>
+          <p class="fade-up">One-time setup fee to design and launch your site. Add monthly care if you want us to host it and handle your updates.</p>
+        </div>
+
+        <div class="tiers">
+          <div class="tier tilt">
+            <div class="tier__glow" aria-hidden="true"></div>
+            <h3 class="tier__name"><span class="ph">[Tier 1 name]</span></h3>
+            <p class="tier__price">$<span class="count" data-to="350">350</span> <small>one-time</small></p>
+            <ul class="tier__list">
+              <li class="ph">[What's included]</li>
+              <li class="ph">[What's included]</li>
+              <li class="ph">[What's included]</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
+          </div>
+
+          <div class="tier tier--pick tilt">
+            <div class="tier__glow" aria-hidden="true"></div>
+            <h3 class="tier__name"><span class="ph">[Tier 2 name]</span></h3>
+            <p class="tier__price">$<span class="count" data-to="650">650</span> <small>one-time</small></p>
+            <ul class="tier__list">
+              <li class="ph">[What's included]</li>
+              <li class="ph">[What's included]</li>
+              <li class="ph">[What's included]</li>
+            </ul>
+            <a href="#contact" class="btn btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
+          </div>
+
+          <div class="tier tilt">
+            <div class="tier__glow" aria-hidden="true"></div>
+            <h3 class="tier__name"><span class="ph">[Tier 3 name]</span></h3>
+            <p class="tier__price">$<span class="count" data-to="1000" data-comma="1">1,000</span> <small>one-time</small></p>
+            <ul class="tier__list">
+              <li class="ph">[What's included]</li>
+              <li class="ph">[What's included]</li>
+              <li class="ph">[What's included]</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
+          </div>
+        </div>
+
+        <div class="care fade-up">
+          <div>
+            <h3>Monthly care</h3>
+            <p class="ph">[What the retainer covers: hosting, number of edits, response time]</p>
+          </div>
+          <p class="care__price">$<span class="count" data-to="60">60</span> <small>/ month, optional</small></p>
+        </div>
+
+        <div class="process">
+          <h3 class="process__title fade-up">How it works</h3>
+          <div class="process__track" aria-hidden="true"><div class="process__fill"></div></div>
+          <ol class="steps">
+            <li><span class="steps__n">1</span><h4>Tell us about your business</h4><p>Fill out a short intake form with your services, photos and the features you want.</p></li>
+            <li><span class="steps__n">2</span><h4>We design your site</h4><p>We build a first version around your business and your look.</p></li>
+            <li><span class="steps__n">3</span><h4>You review, we revise</h4><p>Tell us what to change. We keep revising until you're satisfied.</p></li>
+            <li><span class="steps__n">4</span><h4>Launch</h4><p>Your site goes live on your own domain, and we stay on for updates if you want.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK: pinned, scrolls sideways on desktop -->
+    <section class="work" id="work">
+      <div class="work__pin">
+        <div class="work__track">
+          <div class="work__intro">
+            <h2 class="head split-lines">Recent work</h2>
+            <p class="fade-up">Three sites built start to finish. Tap any of them to see it live.</p>
+            <p class="work__hint" aria-hidden="true"><span></span>Keep scrolling</p>
+          </div>
+
+          <article class="project">
+            <a class="project__frame" href="https://morris-soccer-training.morrissportssites.workers.dev/" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser__bar"><i></i><i></i><i></i><span>morris-soccer-training</span></div>
+                <div class="browser__screen">
+                  <div class="browser__fallback">Morris Soccer Training</div>
+                  <iframe src="https://morris-soccer-training.morrissportssites.workers.dev/" title="Morris Soccer Training website preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                </div>
+              </div>
+            </a>
+            <div class="project__info">
+              <span class="project__num" aria-hidden="true">Live</span>
+              <div>
+                <span class="tag tag--live">Live site</span>
+                <h3>Morris Soccer Training</h3>
+                <p>Private soccer training in Portland, Maine. Sessions, pricing and an inquiry form.</p>
+                <a class="link" href="https://morris-soccer-training.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__frame" href="https://ascent-hr-partners.morrissportssites.workers.dev/" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser__bar"><i></i><i></i><i></i><span>ascent-hr-partners</span></div>
+                <div class="browser__screen">
+                  <div class="browser__fallback">Ascent HR Partners</div>
+                  <iframe src="https://ascent-hr-partners.morrissportssites.workers.dev/" title="Ascent HR Partners website preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                </div>
+              </div>
+            </a>
+            <div class="project__info">
+              <span class="project__num" aria-hidden="true">Concept</span>
+              <div>
+                <span class="tag">Concept site</span>
+                <h3>Ascent HR Partners</h3>
+                <p>Senior HR advisory for New England businesses.</p>
+                <a class="link" href="https://ascent-hr-partners.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__frame" href="https://guardian-home-watch.morrissportssites.workers.dev/" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser__bar"><i></i><i></i><i></i><span>guardian-home-watch</span></div>
+                <div class="browser__screen">
+                  <div class="browser__fallback">Guardian Home Watch</div>
+                  <iframe src="https://guardian-home-watch.morrissportssites.workers.dev/" title="Guardian Home Watch website preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                </div>
+              </div>
+            </a>
+            <div class="project__info">
+              <span class="project__num" aria-hidden="true">Concept</span>
+              <div>
+                <span class="tag">Concept site</span>
+                <h3>Guardian Home Watch</h3>
+                <p>Home watch for Maine homes and lake camps, based in Scarborough.</p>
+                <a class="link" href="https://guardian-home-watch.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit site</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section--alt contact-sec" id="contact">
+      <div class="contact__bigline" aria-hidden="true"><span>Let's build your site</span><span>Let's build your site</span></div>
+      <div class="wrap contact">
+        <div class="contact__intro">
+          <h2 class="head split-lines">Start a project</h2>
+          <p class="fade-up">Tell us a little about your business and what you need. We'll get back to you soon.</p>
+          <ul class="contact__direct fade-up">
+            <li><a href="mailto:ryan@cascocreative.com">ryan@cascocreative.com</a></li>
+            <li><a href="tel:+12072394880">(207) 239-4880</a></li>
+          </ul>
+        </div>
+
+        <form class="form" id="contact-form" action="https://formspree.io/f/xrpqnnrg" method="POST" novalidate>
+          <div class="form__row">
+            <label class="field"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <label class="field"><span>Business name</span><input type="text" name="business" autocomplete="organization"></label>
+          <label class="field"><span>What do you need?</span>
+            <select name="need">
+              <option>A new website</option>
+              <option>A redesign of my current site</option>
+              <option>Updates to my current site</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label class="field"><span>Tell us about your project</span><textarea name="message" rows="5" required></textarea></label>
+          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn btn--block magnet"><span class="btn__label" data-text="Send message">Send message</span></button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <img src="assets/img/logo-horizontal-light.webp" alt="Casco Creative Web Design" width="720" height="227" loading="lazy" class="footer__logo">
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#about">About</a><a href="#services">Services &amp; pricing</a><a href="#work">Work</a><a href="#contact">Contact</a>
+      </nav>
+      <p class="footer__small">© <span id="year">2026</span> Casco Creative. Maine.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/vendor/gsap.min.js"></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
