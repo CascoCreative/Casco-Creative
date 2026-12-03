@@ -78,7 +78,8 @@
     $$('.ring--outer, .ring--mid, .ring--inner').forEach(r => r.style.strokeDasharray = r.classList.contains('ring--mid') ? '80 100' : '68 100');
     $$('.sw').forEach(w => w.style.opacity = 1);
     if (!window.gsap) $('.marquee__track').style.animation = 'marquee 40s linear infinite';
-    $$('.bl-fill').forEach(el => el.style.clipPath = 'none');
+    $$('.bl-fill, .bl-fill > span').forEach(el => el.style.transform = 'none');
+    $$('.work').forEach(el => el.classList.add('is-live'));
     return;
   }
 
@@ -212,9 +213,14 @@
     onToggle: s => s.isActive && links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id))
   }));
 
+  // Live site previews only run while the demo section is on screen
+  ST.create({ trigger: '.work', start: 'top bottom', end: 'bottom top', toggleClass: 'is-live' });
+
   /* ---------- Contact ---------- */
   // Banner fills in left to right as you scroll
-  gsap.to('.bl-fill', { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: '.contact__bigline', start: 'top 92%', end: 'top 45%', scrub: true } });
+  gsap.timeline({ scrollTrigger: { trigger: '.contact__bigline', start: 'top 92%', end: 'top 45%', scrub: true } })
+    .fromTo('.bl-fill', { x: 0, xPercent: -100 }, { xPercent: 0, ease: 'none', force3D: true }, 0)
+    .fromTo('.bl-fill > span', { x: 0, xPercent: 100 }, { xPercent: 0, ease: 'none', force3D: true }, 0);
   gsap.from('.contact__bigline', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.contact__bigline', start: 'top 92%' } });
   gsap.from('.form > *', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .07, scrollTrigger: { trigger: '.form', start: 'top 80%' } });
 
