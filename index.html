@@ -152,51 +152,80 @@
       <div class="wrap">
         <div class="section__head">
           <h2 class="head split-lines">Services &amp; pricing</h2>
-          <p class="fade-up">One-time setup fee to design and launch your site. Add monthly care if you want us to host it and handle your updates.</p>
+          <p class="fade-up">One-time fee to design and launch your site. Tap a package to see everything it includes.</p>
+        </div>
+
+        <!-- FOUNDERS DEAL: change data-spots-left when you sign a client (5, 4, 3, 2, 1, 0).
+             At 0 the banner hides and every price switches back to full price on its own. -->
+        <div class="founders fade-up" data-spots-left="5" data-spots-total="5">
+          <div class="founders__text">
+            <p class="founders__title">Founders deal</p>
+            <p>Our first 5 clients get 30% off any package.</p>
+          </div>
+          <div class="founders__meter">
+            <div class="founders__pips" aria-hidden="true"></div>
+            <p class="founders__left"><strong class="founders__n">5</strong> <span class="founders__word">spots left</span> until the deal ends</p>
+          </div>
         </div>
 
         <div class="tiers">
-          <div class="tier tilt">
+          <article class="tier tilt" data-plan="starter">
             <div class="tier__glow" aria-hidden="true"></div>
-            <h3 class="tier__name"><span class="ph">[Tier 1 name]</span></h3>
-            <p class="tier__price">$<span class="count" data-to="350">350</span> <small>one-time</small></p>
+            <div class="tier__top">
+              <h3 class="tier__name">Starter</h3>
+              <span class="tier__badge founder-only">30% off</span>
+            </div>
+            <p class="tier__was founder-only"><s>$500</s><span class="tier__strike" aria-hidden="true"></span></p>
+            <p class="tier__price">$<span class="count" data-to="350" data-full="500">350</span> <small>one-time</small></p>
             <ul class="tier__list">
-              <li class="ph">[What's included]</li>
-              <li class="ph">[What's included]</li>
-              <li class="ph">[What's included]</li>
+              <li>1 scrolling page</li>
+              <li>Contact form, FAQ and reviews</li>
+              <li>Google Map and click-to-call</li>
+              <li>2 rounds of changes</li>
+              <li>Live 7 days after we get your content</li>
             </ul>
-            <a href="start.html" class="btn btn--ghost btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
-          </div>
-
-          <div class="tier tier--pick tilt">
+            <button type="button" class="btn btn--ghost btn--block" data-details="starter"><span class="btn__label" data-text="View details">View details</span></button>
+          </article>
+          <article class="tier tier--pick tilt" data-plan="standard">
             <div class="tier__glow" aria-hidden="true"></div>
-            <h3 class="tier__name"><span class="ph">[Tier 2 name]</span></h3>
-            <p class="tier__price">$<span class="count" data-to="650">650</span> <small>one-time</small></p>
+            <div class="tier__top">
+              <h3 class="tier__name">Standard</h3>
+              <span class="tier__badge founder-only">30% off</span>
+            </div>
+            <p class="tier__was founder-only"><s>$750</s><span class="tier__strike" aria-hidden="true"></span></p>
+            <p class="tier__price">$<span class="count" data-to="525" data-full="750">525</span> <small>one-time</small></p>
             <ul class="tier__list">
-              <li class="ph">[What's included]</li>
-              <li class="ph">[What's included]</li>
-              <li class="ph">[What's included]</li>
+              <li>Up to 5 pages</li>
+              <li>Photo gallery and video</li>
+              <li>Booking calendar and events page</li>
+              <li>3 rounds of changes</li>
+              <li>Live 10 days after we get your content</li>
             </ul>
-            <a href="start.html" class="btn btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
-          </div>
-
-          <div class="tier tilt">
+            <button type="button" class="btn btn--block" data-details="standard"><span class="btn__label" data-text="View details">View details</span></button>
+          </article>
+          <article class="tier tilt" data-plan="plus">
             <div class="tier__glow" aria-hidden="true"></div>
-            <h3 class="tier__name"><span class="ph">[Tier 3 name]</span></h3>
-            <p class="tier__price">$<span class="count" data-to="1000" data-comma="1">1,000</span> <small>one-time</small></p>
+            <div class="tier__top">
+              <h3 class="tier__name">Plus</h3>
+              <span class="tier__badge founder-only">30% off</span>
+            </div>
+            <p class="tier__was founder-only"><s>$1,000</s><span class="tier__strike" aria-hidden="true"></span></p>
+            <p class="tier__price">$<span class="count" data-to="700" data-full="1000">700</span> <small>one-time</small></p>
             <ul class="tier__list">
-              <li class="ph">[What's included]</li>
-              <li class="ph">[What's included]</li>
-              <li class="ph">[What's included]</li>
+              <li>Up to 8 pages</li>
+              <li>Online payments and deposits</li>
+              <li>Paid sign-ups and newsletter</li>
+              <li>5 rounds of changes</li>
+              <li>Live 14 days after we get your content</li>
             </ul>
-            <a href="start.html" class="btn btn--ghost btn--block"><span class="btn__label" data-text="Get started">Get started</span></a>
-          </div>
+            <button type="button" class="btn btn--ghost btn--block" data-details="plus"><span class="btn__label" data-text="View details">View details</span></button>
+          </article>
         </div>
 
         <div class="care fade-up">
           <div>
             <h3>Monthly care</h3>
-            <p class="ph">[What the retainer covers: hosting, number of edits, response time]</p>
+            <p>Hosting plus up to 2 edit requests a month. Billing starts on launch day. Add a monthly visitor report for $10/month.</p>
           </div>
           <p class="care__price">$<span class="count" data-to="60">60</span> <small>/ month, optional</small></p>
         </div>
@@ -342,8 +371,39 @@
     </div>
   </footer>
 
+
+  <!-- Package details (filled in by pricing.js) -->
+  <dialog class="plan" id="plan" aria-labelledby="plan-name">
+    <div class="plan__panel">
+      <button type="button" class="plan__close" aria-label="Close">&times;</button>
+      <div class="plan__tabs" role="tablist" aria-label="Packages"></div>
+      <header class="plan__head">
+        <div>
+          <h3 class="plan__name" id="plan-name"></h3>
+          <p class="plan__price"><s class="plan__was founder-only"></s> <strong class="plan__now"></strong> <small>one-time</small> <span class="tier__badge founder-only">30% off</span></p>
+        </div>
+        <dl class="plan__stats"></dl>
+      </header>
+      <div class="plan__body">
+        <div class="plan__col">
+          <h4>What's included</h4>
+          <ul class="plan__list"></ul>
+        </div>
+        <div class="plan__col plan__col--side">
+          <h4>Add-ons</h4>
+          <ul class="plan__addons"></ul>
+          <p class="plan__fine">50% deposit before the build starts, 50% before launch. Third-party costs are paid by you: domain (about $10–15 a year), plus Calendly, Mailchimp or Stripe fees if your site uses them.</p>
+        </div>
+      </div>
+      <footer class="plan__foot">
+        <a class="btn plan__go" href="start.html"><span class="btn__label" data-text="Begin project">Begin project</span></a>
+      </footer>
+    </div>
+  </dialog>
+
   <script src="assets/js/vendor/gsap.min.js"></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/pricing.js"></script>
   <script src="assets/js/main.js"></script>
   <script type="module" src="assets/js/logo3d.js"></script>
 </body>

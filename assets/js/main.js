@@ -177,6 +177,15 @@
 
   /* ---------- Pricing ---------- */
   gsap.from('.tier', { y: 100, rotationX: 25, opacity: 0, transformOrigin: '50% 100%', duration: 1.3, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.tiers', start: 'top 82%' } });
+  // Founders deal: old price gets crossed out, badge pops, open spots light up one by one
+  $$('.tier').forEach((t, i) => {
+    const strike = $('.tier__strike', t), badge = $('.tier__badge', t);
+    if (!strike) return;
+    gsap.timeline({ scrollTrigger: { trigger: t, start: 'top 80%' }, delay: .5 + i * .12 })
+      .fromTo(strike, { scaleX: 0 }, { scaleX: 1, duration: .6, ease: 'power3.inOut' })
+      .from(badge, { scale: 0, rotate: -20, duration: .7, ease: 'back.out(2.5)' }, '-=.2');
+  });
+  gsap.from('.founders .pip', { scaleX: 0, transformOrigin: '0 50%', duration: .6, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.founders', start: 'top 85%' } });
   $$('.count').forEach(el => {
     const to = +el.dataset.to, o = { v: 0 }, comma = el.dataset.comma;
     el.textContent = '0';

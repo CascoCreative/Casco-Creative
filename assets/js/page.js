@@ -4,6 +4,19 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#year').textContent = new Date().getFullYear();
 
+  // Start a project page: show the package picked in "View details" (start.html?plan=standard).
+  // The same value can be passed into the intake form once it's embedded.
+  const names = { starter: 'Starter', standard: 'Standard', plus: 'Plus' };
+  const plan = new URLSearchParams(location.search).get('plan');
+  const head = $('.page__head');
+  if (names[plan] && head && $('#intake-form')) {
+    const tag = document.createElement('p');
+    tag.className = 'picked';
+    tag.innerHTML = 'Package: <strong>' + names[plan] + '</strong>';
+    head.prepend(tag);
+    $('#intake-form').dataset.plan = plan;
+  }
+
   const toggle = $('.nav__toggle'), menu = $('#mobile-menu');
   const setMenu = open => {
     toggle.setAttribute('aria-expanded', String(open));
