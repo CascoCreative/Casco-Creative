@@ -232,9 +232,9 @@
         <div class="care care--quote fade-up">
           <div>
             <h3>Special requests</h3>
-            <p>Need a feature that isn't listed? We take on custom requests and features, priced by quote.</p>
+            <p>Need a feature that isn't listed? We take on custom requests and features, priced by quote. Ask for a quote using the inquiry form.</p>
           </div>
-          <a href="#contact" class="btn btn--ghost"><span class="btn__label" data-text="Ask for a quote">Ask for a quote</span></a>
+          <a href="#contact" class="btn btn--ghost" data-need="Quote for a special request or feature"><span class="btn__label" data-text="Ask for a quote">Ask for a quote</span></a>
         </div>
 
         <div class="process">
@@ -352,10 +352,11 @@
           </div>
           <label class="field"><span>Business name</span><input type="text" name="business" autocomplete="organization"></label>
           <label class="field"><span>What do you need?</span>
-            <select name="need">
+            <select name="need" id="need">
               <option>A new website</option>
               <option>A redesign of my current site</option>
               <option>Updates to my current site</option>
+              <option value="Quote for a special request or feature">A quote for a special request or feature</option>
               <option>Not sure yet</option>
             </select>
           </label>

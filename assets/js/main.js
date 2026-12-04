@@ -35,6 +35,9 @@
   $$('.browser__screen').forEach(el => fit.observe(el));
 
   // Contact form → Formspree
+  // "Ask for a quote" picks the quote option in the inquiry form
+  $$('[data-need]').forEach(a => a.addEventListener('click', () => { const sel = $('#need'); if (sel) sel.value = a.dataset.need; }));
+
   const form = $('#contact-form'), status = $('.form__status', form);
   form.addEventListener('submit', async ev => {
     ev.preventDefault();
