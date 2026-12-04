@@ -34,6 +34,6 @@
     gsap.timeline({ defaults: { ease: 'expo.out' } })
       .from('.nav__inner > *', { y: -20, opacity: 0, duration: 1, stagger: .06 }, 0)
       .from('.page__head > *', { y: 40, opacity: 0, duration: 1.2, stagger: .1 }, .1)
-      .from('.embed, .page__alt', { y: 40, opacity: 0, duration: 1.2, stagger: .1 }, .35);
+      .from('.embed', { y: 40, opacity: 0, duration: 1.2, stagger: .1 }, .35);
   }
 })();
