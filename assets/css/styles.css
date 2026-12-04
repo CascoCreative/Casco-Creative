@@ -208,6 +208,8 @@ html:not(.js) .marquee__track { animation: marquee 40s linear infinite; }
 
 .care { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 32px; border: 1px dashed var(--navy-line); border-radius: var(--radius-lg); }
 .care h3 { font-size: 20px; margin-bottom: 6px; }
+.care--quote { margin-top: 14px; border-style: solid; background: rgba(10,34,49,.5); }
+.care--quote .btn { flex-shrink: 0; }
 .care p { color: var(--slate); font-size: 15px; }
 .care .care__price { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; color: var(--cream) !important; }
 
