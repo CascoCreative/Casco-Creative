@@ -97,7 +97,6 @@
     .to('.ring--inner', { strokeDasharray: '78 100', duration: 2.2 }, .24)
     .from('.hero__rings-inner', { scale: .7, rotate: -40, opacity: 0, duration: 2.4, force3D: true }, 0)
     .from('.hero__title .c', { yPercent: 115, rotate: 8, duration: 1.2, stagger: .022 }, .1)
-    .from('.hero__status', { y: 20, opacity: 0, duration: 1 }, .3)
     .from('.hero__lead', { y: 24, opacity: 0, duration: 1.1 }, .6)
     .from('.hero__actions .btn', { y: 24, opacity: 0, duration: 1, stagger: .08 }, .7)
     .from('.hero__meta', { opacity: 0, duration: 1 }, .9)
