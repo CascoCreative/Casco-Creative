@@ -231,12 +231,12 @@ html:not(.js) .marquee__track { animation: marquee 40s linear infinite; }
 /* ---------- Work (sideways on desktop) ---------- */
 .work { position: relative; z-index: 1; }
 .work__pin { overflow: hidden; }
-.work__track { will-change: transform; display: flex; align-items: center; gap: 6vw; padding: 0 max(24px, calc((100vw - var(--wrap)) / 2)); width: max-content; min-height: 100svh; }
+.work__track { will-change: transform; display: flex; align-items: center; gap: 6vw; padding: 64px max(24px, calc((100vw - var(--wrap)) / 2)) 0; width: max-content; min-height: 100svh; }
 .work__intro { width: min(420px, 80vw); flex: none; }
 .work__intro p { color: var(--slate); margin-top: 22px; max-width: 22em; }
 .work__hint { display: flex; align-items: center; gap: 12px; font-size: 13px; margin-top: 40px !important; }
 .work__hint span { width: 48px; height: 1px; background: var(--teal); }
-.project { flex: none; width: min(62vw, 820px); }
+.project { flex: none; width: min(62vw, 820px, max(380px, calc((100svh - 380px) * 1.6))); }
 .project__frame { display: block; text-decoration: none; }
 .browser { border-radius: 14px; overflow: hidden; background: #0B1D29; border: 1px solid var(--navy-line); box-shadow: 0 40px 100px -40px rgba(0,0,0,.7); transition: border-color .6s, box-shadow .6s; will-change: transform; }
 .project__frame:hover .browser { border-color: rgba(34,195,207,.55); box-shadow: 0 50px 110px -40px rgba(34,195,207,.3); }
