@@ -5,7 +5,6 @@
   $('#year').textContent = new Date().getFullYear();
 
   // Start a project page: show the package picked in "View details" (start.html?plan=standard).
-  // The same value can be passed into the intake form once it's embedded.
   const names = { starter: 'Starter', standard: 'Standard', plus: 'Plus' };
   const plan = new URLSearchParams(location.search).get('plan');
   const head = $('.page__head');
@@ -15,6 +14,15 @@
     tag.innerHTML = 'Package: <strong>' + names[plan] + '</strong>';
     head.prepend(tag);
     $('#intake-form').dataset.plan = plan;
+  }
+
+  // Load embedded Tally forms (sizes them to fit their content)
+  if (document.querySelector('iframe[data-tally-src]')) {
+    const load = () => window.Tally ? Tally.loadEmbeds()
+      : document.querySelectorAll('iframe[data-tally-src]:not([src])').forEach(f => { f.src = f.dataset.tallySrc; });
+    const s = document.createElement('script');
+    s.src = 'https://tally.so/widgets/embed.js'; s.onload = load; s.onerror = load;
+    document.body.appendChild(s);
   }
 
   const toggle = $('.nav__toggle'), menu = $('#mobile-menu');
