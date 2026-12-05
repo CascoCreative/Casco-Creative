@@ -373,6 +373,16 @@ html:not(.js) .marquee__track { animation: marquee 40s linear infinite; }
 .footer__links a { font-size: 14px; color: var(--slate); text-decoration: none; }
 .footer__links a:hover { color: var(--cream); }
 .footer__small { font-size: 13px; color: var(--slate); }
+.footer__legal { display: inline-flex; gap: 14px; margin-left: 14px; }
+.footer__legal a { color: var(--slate); text-decoration: none; }
+.footer__legal a:hover { color: var(--cream); }
+
+/* ---------- Legal pages (Privacy, Terms, Refunds) ---------- */
+.legal { max-width: 44em; color: var(--slate); font-size: 17px; line-height: 1.7; }
+.legal__date { font-size: 14px; margin-bottom: 18px; }
+.legal__lead { color: var(--cream); font-size: clamp(18px, 1.6vw, 20px); margin-bottom: 8px; }
+.legal h2 { color: var(--cream); font-size: clamp(20px, 2vw, 24px); font-weight: 700; letter-spacing: -0.01em; margin: 36px 0 10px; }
+.legal a { color: var(--teal); font-weight: 600; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
@@ -422,3 +432,7 @@ html:not(.js) .marquee__track { animation: marquee 40s linear infinite; }
 
 /* Briefly highlights the dropdown after "Ask for a quote" */
 .field select.is-flash { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(34,195,207,.25); transition: border-color .3s, box-shadow .3s; }
+
+@media (max-width: 600px) {
+  .footer__legal { display: flex; margin: 8px 0 0; }
+}
