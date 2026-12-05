@@ -26,7 +26,15 @@
     if (!target) return;
     e.preventDefault();
     if (!menu.hidden) setMenu(false);
-    const y = id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY - (id === '#demos' ? 0 : 76);
+    let y = id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY - (id === '#demos' ? 0 : 76);
+    // "Ask for a quote": center the inquiry form on screen instead of jumping to the section top
+    const form = a.dataset.need && $('#contact-form');
+    if (form) {
+      const r = form.getBoundingClientRect(), room = innerHeight - 76;
+      y = r.top + scrollY - 76 - Math.max(0, (room - r.height) / 2);
+      const sel = $('#need');
+      setTimeout(() => { sel.classList.add('is-flash'); setTimeout(() => sel.classList.remove('is-flash'), 1600); }, reduce ? 0 : 700);
+    }
     scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   }));
 

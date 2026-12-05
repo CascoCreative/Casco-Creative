@@ -417,3 +417,6 @@ html:not(.js) .marquee__track { animation: marquee 40s linear infinite; }
   .loader { display: none !important; }
   .js .bl-fill, .js .bl-fill > span { transform: none; }
 }
+
+/* Briefly highlights the dropdown after "Ask for a quote" */
+.field select.is-flash { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(34,195,207,.25); transition: border-color .3s, box-shadow .3s; }
