@@ -38,9 +38,7 @@
     ['Extra page', '$50'],
     ['Logo design', '$25'],
     ['Copywriting', '$100'],
-    ['Rush delivery (3 days)', '$150'],
-    ['Service-area page', '$50 each'],
-    ['Monthly visitor report', '$10/mo']
+    ['Rush delivery (3 days)', '$150']
   ];
 
   /* ---------- Founders deal ---------- */

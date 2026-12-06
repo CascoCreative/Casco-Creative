@@ -196,6 +196,7 @@
       .from(badge, { scale: 0, rotate: -20, duration: .7, ease: 'back.out(2.5)' }, '-=.2');
   });
   gsap.from('.founders .pip', { scaleX: 0, transformOrigin: '0 50%', duration: .6, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.founders', start: 'top 85%' } });
+  gsap.from('.addon', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.addons__grid', start: 'top 85%' } });
   $$('.count').forEach(el => {
     const to = +el.dataset.to, o = { v: 0 }, comma = el.dataset.comma;
     el.textContent = '0';
