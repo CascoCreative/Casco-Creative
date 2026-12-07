@@ -84,13 +84,19 @@
 
   /* ---------- Services accordion: one category open at a time ---------- */
   const accRows = $$('.acc__row');
+  const wide = matchMedia('(min-width: 961px)');
   accRows.forEach(row => $('.acc__btn', row).addEventListener('click', () => {
     const opening = !row.classList.contains('is-open');
+    if (!opening && wide.matches) return; // side-by-side panels: one always stays open
     accRows.forEach(r => { r.classList.remove('is-open'); $('.acc__btn', r).setAttribute('aria-expanded', 'false'); });
+    $('.acc').classList.toggle('has-open', opening);
     if (!opening) return;
     row.classList.add('is-open');
     $('.acc__btn', row).setAttribute('aria-expanded', 'true');
-    if (window.gsap && !reduce) gsap.fromTo($$('.acc__item', row), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .06, delay: .12, overwrite: true });
+    if (window.gsap && !reduce) {
+      gsap.fromTo($$('.acc__title, .acc__sub, .acc__count', row), { y: 16, rotation: 0, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: .6, ease: 'expo.out', stagger: .05, delay: .15, overwrite: true, clearProps: 'transform,opacity' });
+      gsap.fromTo($$('.acc__item', row), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .06, delay: .3, overwrite: true });
+    }
   }));
 
   // Scale live site previews to their frames
@@ -134,7 +140,13 @@
   };
   $$('.hero__title .split').forEach(el => split(el, true));
   $$('.split-lines').forEach(el => split(el, false));
-  $$('.scrub-words').forEach(el => { el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="sw">${w}</span>`).join(' '); });
+  // Split the big About sentence into words; these phrases light up teal
+  const HI = [['Maine-based'], ['one', 'on', 'one,'], ['launch', 'day.']];
+  $$('.scrub-words').forEach(el => {
+    const words = el.textContent.trim().split(/\s+/), hi = new Set();
+    HI.forEach(ph => words.forEach((w, i) => { if (ph.every((p, j) => words[i + j] === p)) ph.forEach((_, j) => hi.add(i + j)); }));
+    el.innerHTML = words.map((w, i) => `<span class="sw${hi.has(i) ? ' sw--hi' : ''}">${w}</span>`).join(' ');
+  });
 
   const loader = $('.loader');
 
@@ -239,6 +251,17 @@
     .fromTo('.about__orbit--2', { rotate: 60 }, { rotate: -240, ease: 'none' }, 0)
     .fromTo('.coin-wrap', { y: 60 }, { y: -60, ease: 'none', force3D: true }, 0);
   gsap.from('.about__mark', { scale: .6, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.about__mark', start: 'top 85%' } });
+  // Outlined "Made in Maine" slides across behind the section
+  gsap.fromTo('.about__bgword span', { xPercent: 8 }, { xPercent: -45, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
+  gsap.from('.about__pills li', { y: 30, opacity: 0, scale: .9, duration: .9, ease: 'back.out(1.8)', stagger: .1, scrollTrigger: { trigger: '.about__pills', start: 'top 90%' } });
+  gsap.from('.about__pills svg', { rotate: -90, scale: 0, duration: .9, ease: 'back.out(2)', stagger: .1, delay: .15, scrollTrigger: { trigger: '.about__pills', start: 'top 90%' } });
+  // The 3D logo spins faster while you scroll
+  const spin = { v: 1 }, setSpin = gsap.quickTo(spin, 'v', { duration: .6, ease: 'power2.out', onUpdate: () => { window.ccSpin = spin.v; } });
+  let spinRest;
+  ST.create({ trigger: '.about', start: 'top bottom', end: 'bottom top', onUpdate: s => {
+    setSpin(1 + Math.min(6, Math.abs(s.getVelocity()) / 400));
+    clearTimeout(spinRest); spinRest = setTimeout(() => setSpin(1), 160);
+  } });
 
   /* ---------- Pricing ---------- */
   gsap.from('.tier', { y: 100, rotationX: 25, opacity: 0, transformOrigin: '50% 100%', duration: 1.3, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.tiers', start: 'top 82%' } });
@@ -251,7 +274,8 @@
       .from(badge, { scale: 0, rotate: -20, duration: .7, ease: 'back.out(2.5)' }, '-=.2');
   });
   gsap.from('.founders .pip', { scaleX: 0, transformOrigin: '0 50%', duration: .6, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.founders', start: 'top 85%' } });
-  gsap.from('.acc__row', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.acc', start: 'top 85%' } });
+  gsap.from('.acc__row', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, clearProps: 'opacity,transform', scrollTrigger: { trigger: '.acc', start: 'top 85%' } });
+  gsap.fromTo('.svc-acc__logo', { rotate: -25, yPercent: -40 }, { rotate: 25, yPercent: -60, ease: 'none', scrollTrigger: { trigger: '.svc-acc', start: 'top bottom', end: 'bottom top', scrub: 1 } });
   $$('.count').forEach(el => {
     const to = +el.dataset.to, o = { v: 0 }, comma = el.dataset.comma;
     el.textContent = '0';
