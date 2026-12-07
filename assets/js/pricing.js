@@ -86,8 +86,8 @@
     $('.plan__list', dlg).innerHTML = FEATURES.map(([f, min]) => min <= i
       ? `<li class="is-in">${f}</li>`
       : `<li class="is-out">${f} <em>${PLANS[min].name}</em></li>`).join('');
-    // Sends the chosen package to the intake page (start.html?plan=standard)
-    $('.plan__go', dlg).href = 'start.html?plan=' + p.key;
+    // Sends the chosen package to the quote page (quote.html?plan=standard)
+    $('.plan__go', dlg).href = 'quote.html?plan=' + p.key;
 
     if (window.gsap && !reduce) {
       gsap.fromTo($$('.plan__head > *, .plan__list li', dlg), { y: 14, opacity: 0 },

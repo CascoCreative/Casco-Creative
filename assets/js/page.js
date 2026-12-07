@@ -1,10 +1,10 @@
-// Casco Creative — sub-pages (Start a project, Clients): menu, year, light entrance
+// Casco Creative — sub-pages (Get a quote, Start a project, Clients): menu, year, light entrance
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#year').textContent = new Date().getFullYear();
 
-  // Start a project page: show the package picked in "View details" (start.html?plan=standard).
+  // Quote / Start page: show the package picked in "View details" (quote.html?plan=standard).
   const names = { starter: 'Starter', standard: 'Standard', plus: 'Plus' };
   const plan = new URLSearchParams(location.search).get('plan');
   const head = $('.page__head');
@@ -14,6 +14,9 @@
     tag.innerHTML = 'Package: <strong>' + names[plan] + '</strong>';
     head.prepend(tag);
     $('#intake-form').dataset.plan = plan;
+    // Pass the package to the Tally form's hidden "plan" field
+    const f = $('#intake-form iframe[data-tally-src]');
+    if (f) f.dataset.tallySrc += '&plan=' + plan;
   }
 
   // Load embedded Tally forms (sizes them to fit their content)

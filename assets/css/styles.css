@@ -454,3 +454,6 @@ html:not(.js) .marquee__track { animation: marquee 40s linear infinite; }
 @media (max-width: 600px) {
   .footer__legal { display: flex; margin: 8px 0 0; }
 }
+
+/* Quote-based pricing: "from" label before package prices */
+.tier__price .tier__from { margin-right: 2px; vertical-align: middle; }
