@@ -82,6 +82,17 @@
     new IntersectionObserver(([e], o) => { if (e.isIntersecting) { frame.src = frame.dataset.src; o.disconnect(); } }, { rootMargin: '400px 0px' }).observe(stage);
   }
 
+  /* ---------- Services accordion: one category open at a time ---------- */
+  const accRows = $$('.acc__row');
+  accRows.forEach(row => $('.acc__btn', row).addEventListener('click', () => {
+    const opening = !row.classList.contains('is-open');
+    accRows.forEach(r => { r.classList.remove('is-open'); $('.acc__btn', r).setAttribute('aria-expanded', 'false'); });
+    if (!opening) return;
+    row.classList.add('is-open');
+    $('.acc__btn', row).setAttribute('aria-expanded', 'true');
+    if (window.gsap && !reduce) gsap.fromTo($$('.acc__item', row), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .06, delay: .12, overwrite: true });
+  }));
+
   // Scale live site previews to their frames
   const fit = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--s', e.contentRect.width / 1280)));
   $$('.browser__screen').forEach(el => fit.observe(el));
@@ -240,7 +251,7 @@
       .from(badge, { scale: 0, rotate: -20, duration: .7, ease: 'back.out(2.5)' }, '-=.2');
   });
   gsap.from('.founders .pip', { scaleX: 0, transformOrigin: '0 50%', duration: .6, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.founders', start: 'top 85%' } });
-  gsap.from('.addon', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.addons__grid', start: 'top 85%' } });
+  gsap.from('.acc__row', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.acc', start: 'top 85%' } });
   $$('.count').forEach(el => {
     const to = +el.dataset.to, o = { v: 0 }, comma = el.dataset.comma;
     el.textContent = '0';
