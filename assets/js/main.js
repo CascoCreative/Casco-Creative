@@ -149,7 +149,7 @@
     .to('.ring--outer', { strokeDasharray: '66 100', duration: 2.2 }, 0)
     .to('.ring--mid', { strokeDasharray: '80 100', duration: 2.2 }, .12)
     .to('.ring--inner', { strokeDasharray: '78 100', duration: 2.2 }, .24)
-    .call(() => dispatchEvent(new Event('hero:boom')), null, .05)
+    .from('.hero__gl', { opacity: 0, duration: 2, ease: 'power2.out' }, 0)
     .from('.hero__rings-inner', { scale: .7, rotate: -40, opacity: 0, duration: 2.4, force3D: true }, 0)
     .from('.hero__title .c', { yPercent: 115, rotate: 8, duration: 1.2, stagger: .022 }, .1)
     .from('.hero__lead', { y: 24, opacity: 0, duration: 1.1 }, .6)
