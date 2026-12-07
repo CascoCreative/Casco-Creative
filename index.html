@@ -168,7 +168,7 @@
           </ul>
           <div class="range__actions">
             <a href="quote.html" class="btn"><span class="btn__label" data-text="Get a quote">Get a quote</span></a>
-            <a href="tel:+12072394880" class="btn btn--ghost" data-book-call><span class="btn__label" data-text="Book a call">Book a call</span></a>
+            <a href="#book" class="btn btn--ghost" data-book-call><span class="btn__label" data-text="Book a call">Book a call</span></a>
           </div>
         </div>
 
@@ -358,12 +358,22 @@
             <p>Tell us about your business and what you need in a 2-minute form. We reply within 2 business days.</p>
             <span class="btn"><span class="btn__label" data-text="Request a quote">Request a quote</span></span>
           </a>
-          <a class="start__card fade-up" href="tel:+12072394880" data-book-call>
+          <a class="start__card fade-up" href="#book" data-book-call>
             <span class="start__num" aria-hidden="true">02</span>
             <h3>Book a call</h3>
-            <p>Prefer to talk? Grab a free 15-minute call and walk us through what you need. Or call or text (207) 239-4880.</p>
+            <p>Prefer to talk? Grab a free 15-minute call and walk us through what you need. Already have a site? I'll review it on the call, free.</p>
             <span class="btn btn--ghost"><span class="btn__label" data-text="Book a call">Book a call</span></span>
           </a>
+        </div>
+
+        <!-- BOOK A CALL: Cal.com inline calendar (event: ryan-morris-zqd7yq/15min) -->
+        <div class="book fade-up" id="book">
+          <div class="book__head">
+            <h3>Pick a time for a free 15-minute call</h3>
+            <p>Choose a slot that works for you. You'll get a confirmation email right away.</p>
+          </div>
+          <div class="book__cal" id="cal-inline"></div>
+          <p class="book__alt">Calendar not loading? <a href="https://cal.com/ryan-morris-zqd7yq/15min" target="_blank" rel="noopener">Book on Cal.com</a>, or call or text <a href="tel:+12072394880">(207) 239-4880</a>.</p>
         </div>
       </div>
     </section>
@@ -375,7 +385,7 @@
       <div class="wrap contact">
         <div class="contact__intro">
           <h2 class="head split-lines">Get in touch</h2>
-          <p class="fade-up">Have a question first? Send us a message and we'll get back to you soon. Ready for a price? <a href="quote.html">Get a quote</a> or <a href="tel:+12072394880" data-book-call>book a call</a>.</p>
+          <p class="fade-up">Have a question first? Send us a message and we'll get back to you soon. Ready for a price? <a href="quote.html">Get a quote</a> or <a href="#book" data-book-call>book a call</a>.</p>
           <div class="contact__actions fade-up">
             <a href="quote.html" class="btn"><span class="btn__label" data-text="Get a quote">Get a quote</span></a>
             <a href="clients.html" class="btn btn--ghost"><span class="btn__label" data-text="Request a site update">Request a site update</span></a>
@@ -425,6 +435,13 @@
   <script src="assets/js/vendor/gsap.min.js"></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/js/main.js"></script>
+  <!-- Cal.com inline booking calendar -->
+  <script>
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "call15", { origin: "https://app.cal.com" });
+    Cal.ns.call15("inline", { elementOrSelector: "#cal-inline", calLink: "ryan-morris-zqd7yq/15min", config: { layout: "month_view", theme: "dark" } });
+    Cal.ns.call15("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#22C3CF" } }, hideEventTypeDetails: false, layout: "month_view" });
+  </script>
   <script type="module" src="assets/js/logo3d.js"></script>
 </body>
 </html>
