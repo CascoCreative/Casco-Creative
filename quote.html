@@ -51,8 +51,25 @@
     <div class="wrap">
       <div class="page__head">
         <h1 class="head">Get a quote</h1>
-        <p>Every site is different, so every price is quoted to fit. Most sites are $500 to $1,200 and go live within 10 business days of getting your content. Tell us what you need, we'll set up a quick call, and you'll get a written quote. Free, no commitment.</p>
+        <p>Every site is different, so every price is quoted to fit. Most sites are $500 to $1,200 and go live within 10 business days of getting your content. Pick whichever is easier for you. Either way, you get a written quote. Free, no commitment.</p>
       </div>
+
+      <div class="start quote-choice">
+        <a class="start__card" href="#quote-form">
+          <span class="start__num" aria-hidden="true">01</span>
+          <h3>Fill out the form</h3>
+          <p>Tell us about your business and what you need. About 2 minutes. We reply within 2 business days.</p>
+          <span class="btn"><span class="btn__label" data-text="Go to the form">Go to the form</span></span>
+        </a>
+        <a class="start__card" href="#book">
+          <span class="start__num" aria-hidden="true">02</span>
+          <h3>Book a call</h3>
+          <p>Prefer to talk? Pick a time for a free 15-minute call. Already have a site? I'll review it on the call, free.</p>
+          <span class="btn btn--ghost"><span class="btn__label" data-text="Pick a time">Pick a time</span></span>
+        </a>
+      </div>
+
+      <h2 class="quote-step" id="quote-form">Option 1: Fill out the form</h2>
 
       <div class="embed embed--form" id="intake-form">
         <!-- Tally form. To swap forms, change the ID (4a8rrO) in the link below. -->
@@ -60,6 +77,17 @@
       </div>
 
       <p class="page__alt">Trouble with the form? Email <a href="mailto:ryan@cascocreative.com">ryan@cascocreative.com</a> or call <a href="tel:+12072394880">(207) 239-4880</a>.</p>
+
+      <h2 class="quote-step">Option 2: Book a call</h2>
+      <!-- BOOK A CALL: Cal.com inline calendar (event: ryan-morris-zqd7yq/15min) -->
+      <div class="book" id="book">
+        <div class="book__head">
+          <h3>Pick a time for a free 15-minute call</h3>
+          <p>You'll get a confirmation email right away.</p>
+        </div>
+        <div class="book__cal" id="cal-inline"></div>
+        <p class="book__alt">Calendar not loading? <a href="https://cal.com/ryan-morris-zqd7yq/15min" target="_blank" rel="noopener">Book on Cal.com</a>, or call or text <a href="tel:+12072394880">(207) 239-4880</a>.</p>
+      </div>
     </div>
   </main>
 
@@ -73,5 +101,12 @@
 
   <script src="assets/js/vendor/gsap.min.js"></script>
   <script src="assets/js/page.js"></script>
+  <!-- Cal.com inline booking calendar -->
+  <script>
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "call15", { origin: "https://app.cal.com" });
+    Cal.ns.call15("inline", { elementOrSelector: "#cal-inline", calLink: "ryan-morris-zqd7yq/15min", config: { layout: "month_view", theme: "dark" } });
+    Cal.ns.call15("ui", { theme: "dark", cssVarsPerTheme: { dark: { "cal-brand": "#22C3CF" } }, hideEventTypeDetails: false, layout: "month_view" });
+  </script>
 </body>
 </html>
