@@ -457,3 +457,29 @@ html:not(.js) .marquee__track { animation: marquee 40s linear infinite; }
 
 /* Quote-based pricing: "from" label before package prices */
 .tier__price .tier__from { margin-right: 2px; vertical-align: middle; }
+
+/* Quote-based pricing: price range card */
+.range { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px 44px; padding: 38px 40px; border-radius: var(--radius-lg); border: 1px solid rgba(34,195,207,.55); background: linear-gradient(165deg, #134058 0%, var(--navy) 70%); }
+.range__label { color: var(--teal); font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.range__num { font-size: clamp(44px, 5vw, 66px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.range__dash { margin: 0 .12em; color: var(--slate); font-weight: 600; }
+.range__small { margin-top: 10px; color: var(--slate); font-size: 14px; }
+.range__list { margin: 0; flex: none; }
+.range__actions { display: grid; gap: 12px; }
+@media (max-width: 960px) { .range { grid-template-columns: 1fr; padding: 30px 24px; } .range__actions { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .range__actions { grid-template-columns: 1fr; } }
+
+/* Services list */
+.svc-grid { grid-template-columns: repeat(3, 1fr); }
+.svc h4 { font-size: 17px; margin-bottom: 6px; }
+@media (max-width: 960px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .svc-grid { grid-template-columns: 1fr; } }
+
+/* Get started: quote or call */
+.start { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.start__card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 38px 34px; border: 1px solid var(--navy-line); border-radius: var(--radius-lg); background: linear-gradient(180deg, rgba(34,195,207,.08), rgba(10,34,49,.4)); color: inherit; text-decoration: none; transition: translate .5s var(--ease), border-color .4s; }
+.start__card:hover { translate: 0 -6px; border-color: rgba(34,195,207,.6); }
+.start__card h3 { font-size: clamp(24px, 2.6vw, 32px); }
+.start__card p { color: var(--slate); flex: 1; }
+.start__num { color: var(--teal); font-weight: 800; font-size: 14px; letter-spacing: .1em; }
+@media (max-width: 760px) { .start { grid-template-columns: 1fr; } .start__card { padding: 30px 24px; } }

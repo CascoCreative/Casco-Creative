@@ -151,102 +151,51 @@
       <div class="wrap">
         <div class="section__head">
           <h2 class="head split-lines">Services &amp; pricing</h2>
-          <p class="fade-up">Every site is quoted to fit your business. These packages show where prices start. Tap one to see what it includes.</p>
+          <p class="fade-up">Every site is custom, so every price is quoted to fit your business. Tell us what you need and you'll get a written quote after a quick call.</p>
         </div>
 
-        <!-- FOUNDERS DEAL: change data-spots-left when you sign a client (5, 4, 3, 2, 1, 0).
-             At 0 the banner hides and every price switches back to full price on its own. -->
-        <div class="founders fade-up" data-spots-left="5" data-spots-total="5">
-          <div class="founders__text">
-            <p class="founders__title">Founders deal</p>
-            <p>Our first 5 clients get 30% off any package.</p>
+        <div class="range fade-up">
+          <div class="range__price">
+            <p class="range__label">Most websites</p>
+            <p class="range__num">$<span class="count" data-to="500">500</span><span class="range__dash">&ndash;</span>$<span class="count" data-to="1200" data-comma="1">1,200</span></p>
+            <p class="range__small">One-time setup fee, quoted to fit your project</p>
           </div>
-          <div class="founders__meter">
-            <div class="founders__pips" aria-hidden="true"></div>
-            <p class="founders__left"><strong class="founders__n">5</strong> <span class="founders__word">spots left</span> until the deal ends</p>
+          <ul class="tier__list range__list">
+            <li>Live within 10 business days of getting your content</li>
+            <li>3 rounds of changes before launch</li>
+            <li>50% to start, 50% at launch</li>
+            <li>You own your site once it's paid in full</li>
+          </ul>
+          <div class="range__actions">
+            <a href="quote.html" class="btn"><span class="btn__label" data-text="Get a quote">Get a quote</span></a>
+            <a href="tel:+12072394880" class="btn btn--ghost" data-book-call><span class="btn__label" data-text="Book a call">Book a call</span></a>
           </div>
-        </div>
-
-        <div class="tiers">
-          <article class="tier tilt" data-plan="starter">
-            <div class="tier__glow" aria-hidden="true"></div>
-            <div class="tier__top">
-              <h3 class="tier__name">Starter</h3>
-              <span class="tier__badge founder-only">30% off</span>
-            </div>
-            <p class="tier__was founder-only"><s>$500</s><span class="tier__strike" aria-hidden="true"></span></p>
-            <p class="tier__price"><small class="tier__from">from</small> $<span class="count" data-to="350" data-full="500">350</span> <small>one-time</small></p>
-            <ul class="tier__list">
-              <li>1 scrolling page</li>
-              <li>Contact form, FAQ and reviews</li>
-              <li>Google Map and click-to-call</li>
-              <li>2 rounds of changes</li>
-              <li>Live 7 days after we get your content</li>
-            </ul>
-            <button type="button" class="btn btn--ghost btn--block" data-details="starter"><span class="btn__label" data-text="View details">View details</span></button>
-          </article>
-          <article class="tier tier--pick tilt" data-plan="standard">
-            <div class="tier__glow" aria-hidden="true"></div>
-            <div class="tier__top">
-              <h3 class="tier__name">Standard</h3>
-              <span class="tier__badge founder-only">30% off</span>
-            </div>
-            <p class="tier__was founder-only"><s>$750</s><span class="tier__strike" aria-hidden="true"></span></p>
-            <p class="tier__price"><small class="tier__from">from</small> $<span class="count" data-to="525" data-full="750">525</span> <small>one-time</small></p>
-            <ul class="tier__list">
-              <li>Up to 5 pages</li>
-              <li>Photo gallery and video</li>
-              <li>Booking calendar and events page</li>
-              <li>3 rounds of changes</li>
-              <li>Live 10 days after we get your content</li>
-            </ul>
-            <button type="button" class="btn btn--block" data-details="standard"><span class="btn__label" data-text="View details">View details</span></button>
-          </article>
-          <article class="tier tilt" data-plan="plus">
-            <div class="tier__glow" aria-hidden="true"></div>
-            <div class="tier__top">
-              <h3 class="tier__name">Plus</h3>
-              <span class="tier__badge founder-only">30% off</span>
-            </div>
-            <p class="tier__was founder-only"><s>$1,000</s><span class="tier__strike" aria-hidden="true"></span></p>
-            <p class="tier__price"><small class="tier__from">from</small> $<span class="count" data-to="700" data-full="1000">700</span> <small>one-time</small></p>
-            <ul class="tier__list">
-              <li>Up to 8 pages</li>
-              <li>Online payments and deposits</li>
-              <li>Paid sign-ups and newsletter</li>
-              <li>5 rounds of changes</li>
-              <li>Live 14 days after we get your content</li>
-            </ul>
-            <button type="button" class="btn btn--ghost btn--block" data-details="plus"><span class="btn__label" data-text="View details">View details</span></button>
-          </article>
         </div>
 
         <div class="addons">
           <div class="addons__head">
-            <h3 class="fade-up">Add-ons</h3>
-            <p class="fade-up">One-time extras you can add to any package.</p>
+            <h3 class="fade-up">What I can build for you</h3>
+            <p class="fade-up">Pick what your business needs. Your quote covers exactly what you choose.</p>
           </div>
-          <ul class="addons__grid">
-            <li class="addon">
-              <p class="addon__price">+$<span class="count" data-to="50">50</span></p>
-              <h4>Extra page</h4>
-              <p>Add a page beyond what your package includes.</p>
-            </li>
-            <li class="addon">
-              <p class="addon__price">+$<span class="count" data-to="25">25</span></p>
-              <h4>Logo design</h4>
-              <p>A simple logo for your business.</p>
-            </li>
-            <li class="addon">
-              <p class="addon__price">+$<span class="count" data-to="100">100</span></p>
-              <h4>Copywriting</h4>
-              <p>We write the text for your site.</p>
-            </li>
-            <li class="addon">
-              <p class="addon__price">+$<span class="count" data-to="150">150</span></p>
-              <h4>Rush delivery</h4>
-              <p>Your site live in 3 days.</p>
-            </li>
+          <ul class="addons__grid svc-grid">
+            <li class="addon svc"><h4>Custom website design</h4><p>Built around your business and your look. One scrolling page or a full multi-page site.</p></li>
+            <li class="addon svc"><h4>Works on every device</h4><p>Looks right and loads fast on phones, tablets and desktops.</p></li>
+            <li class="addon svc"><h4>Contact and inquiry forms</h4><p>Messages go straight to your inbox, with a thank-you message for visitors.</p></li>
+            <li class="addon svc"><h4>Online booking</h4><p>A booking calendar for sessions, appointments or consultations.</p></li>
+            <li class="addon svc"><h4>Online payments and deposits</h4><p>Take payments and deposits online through Stripe.</p></li>
+            <li class="addon svc"><h4>Paid sign-ups</h4><p>Registration and payment for classes, camps, programs and events.</p></li>
+            <li class="addon svc"><h4>Photo galleries and video</h4><p>Show your work, your space and your team.</p></li>
+            <li class="addon svc"><h4>Events and schedule pages</h4><p>Dates, seasons and schedules that are easy to keep current.</p></li>
+            <li class="addon svc"><h4>Reviews, FAQ and trust</h4><p>Testimonials, common questions and the details that build trust.</p></li>
+            <li class="addon svc"><h4>Maps, click-to-call and text</h4><p>Visitors find you and reach you in one tap.</p></li>
+            <li class="addon svc"><h4>Menus and price sheets</h4><p>Downloadable PDFs your customers can save or print.</p></li>
+            <li class="addon svc"><h4>Newsletter signup</h4><p>Collect emails so you can stay in touch with customers.</p></li>
+            <li class="addon svc"><h4>Search basics (SEO)</h4><p>Titles, descriptions, sitemap, Google Search Console and Google Business Profile help.</p></li>
+            <li class="addon svc"><h4>Domain and business email</h4><p>Help buying your domain in your name and setting up a matching email.</p></li>
+            <li class="addon svc"><h4>Copywriting</h4><p>I write your site text, so you don't have to.</p></li>
+            <li class="addon svc"><h4>Logo design</h4><p>A simple, clean logo for your business.</p></li>
+            <li class="addon svc"><h4>Website redesigns</h4><p>Already have a site? I rebuild it to look modern and work better.</p></li>
+            <li class="addon svc"><h4>Rush delivery</h4><p>Need it sooner than 10 business days? Ask about a rush launch.</p></li>
           </ul>
         </div>
 
@@ -258,22 +207,14 @@
           <p class="care__price">$<span class="count" data-to="60">60</span> <small>/ month, optional</small></p>
         </div>
 
-        <div class="care care--quote fade-up">
-          <div>
-            <h3>Custom project?</h3>
-            <p>Need something the packages don't cover, or not sure which fits? Tell us what you need and we'll send a written quote. Free, no commitment.</p>
-          </div>
-          <a href="quote.html" class="btn"><span class="btn__label" data-text="Get a quote">Get a quote</span></a>
-        </div>
-
         <div class="process">
           <h3 class="process__title fade-up">How it works</h3>
           <div class="process__track" aria-hidden="true"><div class="process__fill"></div></div>
           <ol class="steps">
             <li><span class="steps__n">1</span><h4>Request a quote</h4><p>Tell us what you need. After a quick call, you get a written quote with the price and timeline.</p></li>
             <li><span class="steps__n">2</span><h4>We design your site</h4><p>We build a first version around your business and your look.</p></li>
-            <li><span class="steps__n">3</span><h4>You review, we revise</h4><p>Tell us what to change. We keep revising until you're satisfied.</p></li>
-            <li><span class="steps__n">4</span><h4>Launch</h4><p>Your site goes live on your own domain, and we stay on for updates if you want.</p></li>
+            <li><span class="steps__n">3</span><h4>You review, we revise</h4><p>Tell us what to change. Your quote includes 3 rounds of changes.</p></li>
+            <li><span class="steps__n">4</span><h4>Launch in 10 business days</h4><p>Your site goes live on your own domain within 10 business days of getting your content, and we stay on for updates if you want.</p></li>
           </ol>
         </div>
       </div>
@@ -285,74 +226,115 @@
         <div class="work__track">
           <div class="work__intro">
             <h2 class="head split-lines">Demo sites</h2>
-            <p class="fade-up">One business, built at each package level. See how Morris Soccer Training grows from Starter to Plus, then tap any of them to try it live.</p>
+            <p class="fade-up">Same site, different looks: Morris Soccer Training built three ways, from clean and simple to fully loaded. Then two demos for other kinds of businesses. Tap any of them to try it live.</p>
             <p class="work__hint" aria-hidden="true"><span></span>Keep scrolling</p>
           </div>
 
-          <article class="project" data-plan="starter">
+          <article class="project">
             <a class="project__frame" href="https://morris-soccer-training.morrissportssites.workers.dev/" target="_blank" rel="noopener">
               <div class="browser">
                 <div class="browser__bar"><i></i><i></i><i></i><span>morris-soccer-training</span></div>
                 <div class="browser__screen">
-                  <div class="browser__fallback">Morris Soccer Training: Starter</div>
-                  <iframe src="https://morris-soccer-training.morrissportssites.workers.dev/" title="Morris Soccer Training, Starter package preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                  <div class="browser__fallback">Morris Soccer Training: clean and simple</div>
+                  <iframe src="https://morris-soccer-training.morrissportssites.workers.dev/" title="Morris Soccer Training: clean and simple preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
                 </div>
               </div>
             </a>
             <div class="project__info">
-              <span class="project__num" aria-hidden="true">01 / 03</span>
+              <span class="project__num" aria-hidden="true">01 / 05</span>
               <div>
-                <h3>Starter package</h3>
-                <p>One scrolling page with a contact form, FAQ, reviews, map and click-to-call.</p>
+                <h3>Same site, look 1: clean and simple</h3>
+                <p>Morris Soccer Training as one scrolling page with a contact form, FAQ, reviews, map and click-to-call.</p>
                 <div class="project__links">
                   <a class="link" href="https://morris-soccer-training.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit demo</a>
-                  <button type="button" class="link link--btn" data-details="starter">See Starter details</button>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="project" data-plan="standard">
+          <article class="project">
             <a class="project__frame" href="https://morris-soccer-training-standard-demo.morrissportssites.workers.dev/" target="_blank" rel="noopener">
               <div class="browser">
                 <div class="browser__bar"><i></i><i></i><i></i><span>morris-soccer-training-standard</span></div>
                 <div class="browser__screen">
-                  <div class="browser__fallback">Morris Soccer Training: Standard</div>
-                  <iframe src="https://morris-soccer-training-standard-demo.morrissportssites.workers.dev/" title="Morris Soccer Training, Standard package preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                  <div class="browser__fallback">Morris Soccer Training: multi-page</div>
+                  <iframe src="https://morris-soccer-training-standard-demo.morrissportssites.workers.dev/" title="Morris Soccer Training: multi-page preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
                 </div>
               </div>
             </a>
             <div class="project__info">
-              <span class="project__num" aria-hidden="true">02 / 03</span>
+              <span class="project__num" aria-hidden="true">02 / 05</span>
               <div>
-                <h3>Standard package</h3>
-                <p>Up to 5 pages. Adds a photo gallery, video, events page and booking calendar.</p>
+                <h3>Same site, look 2: multi-page</h3>
+                <p>The same business across 5 pages, with a photo gallery, video, events page and booking calendar.</p>
                 <div class="project__links">
                   <a class="link" href="https://morris-soccer-training-standard-demo.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit demo</a>
-                  <button type="button" class="link link--btn" data-details="standard">See Standard details</button>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="project" data-plan="plus">
+          <article class="project">
             <a class="project__frame" href="https://morris-soccer-training-plus-demo.morrissportssites.workers.dev/" target="_blank" rel="noopener">
               <div class="browser">
                 <div class="browser__bar"><i></i><i></i><i></i><span>morris-soccer-training-plus</span></div>
                 <div class="browser__screen">
-                  <div class="browser__fallback">Morris Soccer Training: Plus</div>
-                  <iframe src="https://morris-soccer-training-plus-demo.morrissportssites.workers.dev/" title="Morris Soccer Training, Plus package preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                  <div class="browser__fallback">Morris Soccer Training: fully loaded</div>
+                  <iframe src="https://morris-soccer-training-plus-demo.morrissportssites.workers.dev/" title="Morris Soccer Training: fully loaded preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
                 </div>
               </div>
             </a>
             <div class="project__info">
-              <span class="project__num" aria-hidden="true">03 / 03</span>
+              <span class="project__num" aria-hidden="true">03 / 05</span>
               <div>
-                <h3>Plus package</h3>
-                <p>Up to 8 pages. Adds online payments, paid sign-ups and a newsletter.</p>
+                <h3>Same site, look 3: fully loaded</h3>
+                <p>The same business again, fully animated, with online payments, paid sign-ups and a newsletter.</p>
                 <div class="project__links">
                   <a class="link" href="https://morris-soccer-training-plus-demo.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit demo</a>
-                  <button type="button" class="link link--btn" data-details="plus">See Plus details</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__frame" href="https://ascent-hr-partners.morrissportssites.workers.dev/" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser__bar"><i></i><i></i><i></i><span>ascent-hr-partners</span></div>
+                <div class="browser__screen">
+                  <div class="browser__fallback">Ascent HR Partners demo</div>
+                  <iframe src="https://ascent-hr-partners.morrissportssites.workers.dev/" title="Ascent HR Partners demo preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                </div>
+              </div>
+            </a>
+            <div class="project__info">
+              <span class="project__num" aria-hidden="true">04 / 05</span>
+              <div>
+                <h3>Ascent HR Partners</h3>
+                <p>A professional services site for an HR consulting firm. Demo with sample content.</p>
+                <div class="project__links">
+                  <a class="link" href="https://ascent-hr-partners.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit demo</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <a class="project__frame" href="https://guardian-home-watch.morrissportssites.workers.dev/" target="_blank" rel="noopener">
+              <div class="browser">
+                <div class="browser__bar"><i></i><i></i><i></i><span>guardian-home-watch</span></div>
+                <div class="browser__screen">
+                  <div class="browser__fallback">Guardian Home Watch demo</div>
+                  <iframe src="https://guardian-home-watch.morrissportssites.workers.dev/" title="Guardian Home Watch demo preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                </div>
+              </div>
+            </a>
+            <div class="project__info">
+              <span class="project__num" aria-hidden="true">05 / 05</span>
+              <div>
+                <h3>Guardian Home Watch</h3>
+                <p>A local home-watch service site built to earn trust fast. Demo with sample content.</p>
+                <div class="project__links">
+                  <a class="link" href="https://guardian-home-watch.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit demo</a>
                 </div>
               </div>
             </div>
@@ -362,6 +344,30 @@
     </section>
 
     <!-- CONTACT -->
+    <!-- GET STARTED: quote form or a call -->
+    <section class="section start-sec" id="start">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="head split-lines">Two ways to get started</h2>
+          <p class="fade-up">Fill out a short form, or talk it through on a quick call. Either way, you get a written quote. Free, no commitment.</p>
+        </div>
+        <div class="start">
+          <a class="start__card fade-up" href="quote.html">
+            <span class="start__num" aria-hidden="true">01</span>
+            <h3>Get a quote</h3>
+            <p>Tell us about your business and what you need in a 2-minute form. We reply within 2 business days.</p>
+            <span class="btn"><span class="btn__label" data-text="Request a quote">Request a quote</span></span>
+          </a>
+          <a class="start__card fade-up" href="tel:+12072394880" data-book-call>
+            <span class="start__num" aria-hidden="true">02</span>
+            <h3>Book a call</h3>
+            <p>Prefer to talk? Grab a free 15-minute call and walk us through what you need. Or call or text (207) 239-4880.</p>
+            <span class="btn btn--ghost"><span class="btn__label" data-text="Book a call">Book a call</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--alt contact-sec" id="contact">
       <div class="wrap bigline-wrap" aria-hidden="true">
         <p class="contact__bigline"><span class="bl-out">Let's build your site</span><span class="bl-fill"><span>Let's build your site</span></span></p>
@@ -369,7 +375,7 @@
       <div class="wrap contact">
         <div class="contact__intro">
           <h2 class="head split-lines">Get in touch</h2>
-          <p class="fade-up">Have a question first? Send us a message and we'll get back to you soon.</p>
+          <p class="fade-up">Have a question first? Send us a message and we'll get back to you soon. Ready for a price? <a href="quote.html">Get a quote</a> or <a href="tel:+12072394880" data-book-call>book a call</a>.</p>
           <div class="contact__actions fade-up">
             <a href="quote.html" class="btn"><span class="btn__label" data-text="Get a quote">Get a quote</span></a>
             <a href="clients.html" class="btn btn--ghost"><span class="btn__label" data-text="Request a site update">Request a site update</span></a>
@@ -391,7 +397,7 @@
               <option>A new website</option>
               <option>A redesign of my current site</option>
               <option>Updates to my current site</option>
-              <option value="Quote for a special request or feature">A quote for a special request or feature</option>
+              <option>A quote for a new website</option>
               <option>Not sure yet</option>
             </select>
           </label>
@@ -415,38 +421,9 @@
   </footer>
 
 
-  <!-- Package details (filled in by pricing.js) -->
-  <dialog class="plan" id="plan" aria-labelledby="plan-name">
-    <div class="plan__panel">
-      <button type="button" class="plan__close" aria-label="Close">&times;</button>
-      <div class="plan__tabs" role="tablist" aria-label="Packages"></div>
-      <header class="plan__head">
-        <div>
-          <h3 class="plan__name" id="plan-name"></h3>
-          <p class="plan__price"><small>from</small> <s class="plan__was founder-only"></s> <strong class="plan__now"></strong> <small>one-time</small> <span class="tier__badge founder-only">30% off</span></p>
-        </div>
-        <dl class="plan__stats"></dl>
-      </header>
-      <div class="plan__body">
-        <div class="plan__col">
-          <h4>What's included</h4>
-          <ul class="plan__list"></ul>
-        </div>
-        <div class="plan__col plan__col--side">
-          <h4>Add-ons</h4>
-          <ul class="plan__addons"></ul>
-          <p class="plan__fine">50% deposit before the build starts, 50% before launch. Third-party costs are paid by you: domain (about $10–15 a year), plus Calendly, Mailchimp or Stripe fees if your site uses them.</p>
-        </div>
-      </div>
-      <footer class="plan__foot">
-        <a class="btn plan__go" href="quote.html"><span class="btn__label" data-text="Get a quote">Get a quote</span></a>
-      </footer>
-    </div>
-  </dialog>
 
   <script src="assets/js/vendor/gsap.min.js"></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/js/pricing.js"></script>
   <script src="assets/js/main.js"></script>
   <script type="module" src="assets/js/logo3d.js"></script>
 </body>
