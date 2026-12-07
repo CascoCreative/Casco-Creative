@@ -63,8 +63,8 @@ async function start() {
   const loop = t => {
     if (!running) return;
     const dt = Math.min((t - last) / 1000 || 0, .05); last = t;
-    // one full turn every 9 seconds, faster while the page is scrolling (main.js sets window.ccSpin)
-    pivot.rotation.y += dt * (Math.PI * 2 / 9) * (window.ccSpin || 1);
+    // one full turn every 16 seconds, faster while the page is scrolling (main.js sets window.ccSpin)
+    pivot.rotation.y += dt * (Math.PI * 2 / 16) * (window.ccSpin || 1);
     renderer.render(scene, camera);
     requestAnimationFrame(loop);
   };

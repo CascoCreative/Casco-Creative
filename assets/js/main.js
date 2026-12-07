@@ -84,10 +84,8 @@
 
   /* ---------- Services accordion: one category open at a time ---------- */
   const accRows = $$('.acc__row');
-  const wide = matchMedia('(min-width: 961px)');
   accRows.forEach(row => $('.acc__btn', row).addEventListener('click', () => {
     const opening = !row.classList.contains('is-open');
-    if (!opening && wide.matches) return; // side-by-side panels: one always stays open
     accRows.forEach(r => { r.classList.remove('is-open'); $('.acc__btn', r).setAttribute('aria-expanded', 'false'); });
     $('.acc').classList.toggle('has-open', opening);
     if (!opening) return;
@@ -253,13 +251,11 @@
   gsap.from('.about__mark', { scale: .6, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.about__mark', start: 'top 85%' } });
   // Outlined "Made in Maine" slides across behind the section
   gsap.fromTo('.about__bgword span', { xPercent: 8 }, { xPercent: -45, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: 1.2 } });
-  gsap.from('.about__pills li', { y: 30, opacity: 0, scale: .9, duration: .9, ease: 'back.out(1.8)', stagger: .1, scrollTrigger: { trigger: '.about__pills', start: 'top 90%' } });
-  gsap.from('.about__pills svg', { rotate: -90, scale: 0, duration: .9, ease: 'back.out(2)', stagger: .1, delay: .15, scrollTrigger: { trigger: '.about__pills', start: 'top 90%' } });
   // The 3D logo spins faster while you scroll
   const spin = { v: 1 }, setSpin = gsap.quickTo(spin, 'v', { duration: .6, ease: 'power2.out', onUpdate: () => { window.ccSpin = spin.v; } });
   let spinRest;
   ST.create({ trigger: '.about', start: 'top bottom', end: 'bottom top', onUpdate: s => {
-    setSpin(1 + Math.min(6, Math.abs(s.getVelocity()) / 400));
+    setSpin(1 + Math.min(2.5, Math.abs(s.getVelocity()) / 900));
     clearTimeout(spinRest); spinRest = setTimeout(() => setSpin(1), 160);
   } });
 
