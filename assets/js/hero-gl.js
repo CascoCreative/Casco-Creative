@@ -34,14 +34,14 @@ void main(){
   float heat=0.;
   for(int i=0;i<${N};i++){
     vec2 d=(q-p[i].xy*asp);
-    float rad=.035+.09*(1.-p[i].z); // older heat spreads wider as it cools
-    heat+=p[i].z*exp(-dot(d,d)/(rad*rad))*.5;
+    float rad=.03+.065*(1.-p[i].z); // older heat spreads wider as it cools
+    heat+=p[i].z*exp(-dot(d,d)/(rad*rad))*.4;
   }
   // a faint warm haze drifting through the scene, like background on a thermal camera
-  float amb=fbm(q*2.2+vec2(t*.03,-t*.02))*.32*smoothstep(.1,.8,uv.x);
+  float amb=fbm(q*2.2+vec2(t*.03,-t*.02))*.2*smoothstep(.1,.8,uv.x);
   float tex=.8+.4*fbm(q*7.+t*.2);
   // heat saturates softly, so a resting cursor glows instead of blowing out
-  float v=(amb+(1.-exp(-heat*1.5))*.88*tex)*k;
+  float v=(amb+(1.-exp(-heat*1.5))*.6*tex)*k;
   vec3 col=pal(v);
   col*=.97+.03*sin(gl_FragCoord.y*1.8); // faint sensor scanlines
   gl_FragColor=vec4(col,1.);
@@ -88,11 +88,11 @@ void main(){
     const goal = idle ? auto(now) : target;
     if (!pos) pos = goal.slice();
     pos[0] += (goal[0] - pos[0]) * .35; pos[1] += (goal[1] - pos[1]) * .35;
-    for (let i = 0; i < N; i++) pts[i * 3 + 2] *= .955; // cool down
+    for (let i = 0; i < N; i++) pts[i * 3 + 2] *= .945; // cool down
     // add heat only once the cursor has moved a little, so a resting cursor doesn't pile up
     const prev = (head - 1 + N) % N, dx = pos[0] - pts[prev * 3], dy = pos[1] - pts[prev * 3 + 1];
     if (dx * dx + dy * dy > .00002 || pts[prev * 3 + 2] < .5) {
-      pts[head * 3] = pos[0]; pts[head * 3 + 1] = pos[1]; pts[head * 3 + 2] = idle ? .7 : 1;
+      pts[head * 3] = pos[0]; pts[head * 3 + 1] = pos[1]; pts[head * 3 + 2] = idle ? .5 : 1;
       head = (head + 1) % N;
     }
   };
