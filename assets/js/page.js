@@ -37,6 +37,19 @@
   };
   toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
 
+  // In-page jumps (Get a quote page): land the section's heading a bit lower on screen, with room above it
+  document.querySelectorAll('a[href^="#"]').forEach(link => link.addEventListener('click', e => {
+    const id = link.getAttribute('href');
+    let el = id.length > 1 && document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    const prev = el.previousElementSibling;
+    if (prev && prev.classList.contains('quote-step')) el = prev;
+    const y = el.getBoundingClientRect().top + scrollY - Math.max(130, innerHeight * .2);
+    scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', id);
+  }));
+
   const nav = $('.nav');
   const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 20);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();

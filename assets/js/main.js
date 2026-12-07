@@ -26,7 +26,7 @@
     if (!target) return;
     e.preventDefault();
     if (!menu.hidden) setMenu(false);
-    let y = id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY - (id === '#demos' ? 0 : 76);
+    let y = id === '#top' ? 0 : target.getBoundingClientRect().top + scrollY - 76;
     // "Ask for a quote": center the inquiry form on screen instead of jumping to the section top
     const form = a.dataset.need && $('#contact-form');
     if (form) {
@@ -37,6 +37,50 @@
     }
     scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
   }));
+
+  /* ---------- Demo sites switcher ---------- */
+  const stage = $('#show-stage');
+  if (stage) {
+    const tabs = $$('.show__tab'), frame = $('iframe', stage), wipe = $('.show__wipe', stage);
+    const set = (sel, v, attr) => $$(sel, stage).forEach(el => attr ? el.setAttribute(attr, v) : (el.textContent = v));
+    const fill = t => {
+      frame.src = t.dataset.url;
+      set('.show__url', t.dataset.bar); set('.show__title', t.dataset.title); set('.show__desc', t.dataset.desc);
+      set('.browser__fallback', t.dataset.title);
+      set('.show__frame, .show__go', t.dataset.url, 'href');
+      $('.show__frame', stage).setAttribute('aria-label', 'Open ' + t.dataset.title + ' live');
+    };
+    const pick = t => {
+      if (t.getAttribute('aria-selected') === 'true') return;
+      tabs.forEach(b => b.setAttribute('aria-selected', String(b === t)));
+      if (!window.gsap || reduce) return fill(t);
+      // A teal panel wipes across the preview, the site swaps underneath, then it wipes away
+      gsap.timeline()
+        .set(wipe, { transformOrigin: '0 50%' })
+        .to(wipe, { scaleX: 1, duration: .45, ease: 'power3.in' })
+        .to('.show__info > *', { y: 14, opacity: 0, duration: .25, stagger: .04 }, 0)
+        .add(() => fill(t))
+        .set(wipe, { transformOrigin: '100% 50%' })
+        .to(wipe, { scaleX: 0, duration: .6, ease: 'power3.out' }, '+=.15')
+        .to('.show__info > *', { y: 0, opacity: 1, duration: .5, ease: 'expo.out', stagger: .06 }, '<');
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => {
+        pick(t);
+        // On phones and tablets the preview sits below the list, so bring it into view
+        if (matchMedia('(max-width: 960px)').matches)
+          scrollTo({ top: stage.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? 'auto' : 'smooth' });
+      });
+      t.addEventListener('keydown', e => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n);
+      });
+    });
+    // Load the live preview only when the section gets close
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { frame.src = frame.dataset.src; o.disconnect(); } }, { rootMargin: '400px 0px' }).observe(stage);
+  }
 
   // Scale live site previews to their frames
   const fit = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--s', e.contentRect.width / 1280)));
@@ -90,7 +134,6 @@
     $$('.sw').forEach(w => w.style.opacity = 1);
     if (!window.gsap) $('.marquee__track').style.animation = 'marquee 40s linear infinite';
     $$('.bl-fill, .bl-fill > span').forEach(el => el.style.transform = 'none');
-    $$('.work').forEach(el => el.classList.add('is-live'));
     return;
   }
 
@@ -106,6 +149,7 @@
     .to('.ring--outer', { strokeDasharray: '66 100', duration: 2.2 }, 0)
     .to('.ring--mid', { strokeDasharray: '80 100', duration: 2.2 }, .12)
     .to('.ring--inner', { strokeDasharray: '78 100', duration: 2.2 }, .24)
+    .from('.hero__gl', { opacity: 0, scale: 1.12, duration: 2.6, ease: 'power2.out' }, 0)
     .from('.hero__rings-inner', { scale: .7, rotate: -40, opacity: 0, duration: 2.4, force3D: true }, 0)
     .from('.hero__title .c', { yPercent: 115, rotate: 8, duration: 1.2, stagger: .022 }, .1)
     .from('.hero__lead', { y: 24, opacity: 0, duration: 1.1 }, .6)
@@ -208,23 +252,9 @@
     onUpdate: s => steps.forEach((li, i) => li.classList.toggle('is-on', s.progress >= i / steps.length + .02)) } });
   gsap.from('.steps li', { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
 
-  /* ---------- Demo sites: sideways scroll on desktop, slide-in on phones ---------- */
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 961px)', () => {
-    const track = $('.work__track');
-    const dist = () => track.scrollWidth - innerWidth;
-    const slide = gsap.to(track, { x: () => -dist(), ease: 'none', force3D: true,
-      scrollTrigger: { trigger: '.work', pin: '.work__pin', start: 'top top', end: () => '+=' + dist(), scrub: .6, anticipatePin: 1, invalidateOnRefresh: true } });
-    $$('.project').forEach(p => {
-      gsap.fromTo($('.browser', p), { opacity: .35, y: 50 }, { opacity: 1, y: 0, ease: 'none', force3D: true,
-        scrollTrigger: { trigger: p, containerAnimation: slide, start: 'left 100%', end: 'left 40%', scrub: true } });
-      gsap.from($('.project__info', p), { y: 40, opacity: 0, ease: 'none', force3D: true,
-        scrollTrigger: { trigger: p, containerAnimation: slide, start: 'left 80%', end: 'left 45%', scrub: true } });
-    });
-  });
-  mm.add('(max-width: 960px)', () => {
-    $$('.project').forEach(p => gsap.from($('.browser', p), { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 85%' } }));
-  });
+  /* ---------- Demo sites: entrance ---------- */
+  gsap.from('.show__tab, .show__group', { x: -30, opacity: 0, duration: .9, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: '.show', start: 'top 80%' } });
+  gsap.from('.show__stage', { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.show', start: 'top 80%' } });
 
   // Menu highlights the section on screen (set up after the pinned section so positions are right)
   const links = $$('.nav__links a');
@@ -232,9 +262,6 @@
     trigger: '#' + id, start: 'top 50%', end: 'bottom 50%',
     onToggle: s => s.isActive && links.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id))
   }));
-
-  // Live site previews only run while the demo section is on screen
-  ST.create({ trigger: '.work', start: 'top bottom', end: 'bottom top', toggleClass: 'is-live' });
 
   /* ---------- Contact ---------- */
   // Banner fills in left to right as you scroll

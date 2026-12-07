@@ -81,6 +81,9 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero">
+      <!-- Live WebGL background (assets/js/hero-gl.js), with a grain layer on top -->
+      <canvas class="hero__gl" aria-hidden="true"></canvas>
+      <div class="hero__grain" aria-hidden="true"></div>
       <div class="hero__rings" aria-hidden="true">
         <div class="hero__rings-scroll"><div class="hero__rings-inner">
           <div class="hero__glow"></div>
@@ -220,125 +223,69 @@
       </div>
     </section>
 
-    <!-- DEMO SITES: pinned, scrolls sideways on desktop -->
-    <section class="work" id="demos">
-      <div class="work__pin">
-        <div class="work__track">
-          <div class="work__intro">
-            <h2 class="head split-lines">Demo sites</h2>
-            <p class="fade-up">Same site, different looks: Morris Soccer Training built three ways, from clean and simple to fully loaded. Then two demos for other kinds of businesses. Tap any of them to try it live.</p>
-            <p class="work__hint" aria-hidden="true"><span></span>Keep scrolling</p>
+    <!-- DEMO SITES: pick a demo on the left, preview it on the right -->
+    <section class="section showcase" id="demos">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="head split-lines">Demo sites</h2>
+          <p class="fade-up">Same site, different looks: Morris Soccer Training built three ways, from clean and simple to fully loaded. Then two demos for other kinds of businesses.</p>
+        </div>
+
+        <div class="show">
+          <div class="show__list" role="tablist" aria-label="Demo sites">
+            <p class="show__group">Same business, three looks</p>
+            <button type="button" class="show__tab" role="tab" aria-selected="true" aria-controls="show-stage"
+              data-url="https://morris-soccer-training.morrissportssites.workers.dev/" data-bar="morris-soccer-training" data-title="Same site, look 1: clean and simple" data-desc="Morris Soccer Training as one scrolling page with a contact form, FAQ, reviews, map and click-to-call.">
+              <span class="show__n">01</span>
+              <span class="show__label"><strong>Clean and simple</strong><small>Morris Soccer Training</small></span>
+              <span class="show__bar" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="show__tab" role="tab" aria-selected="false" aria-controls="show-stage"
+              data-url="https://morris-soccer-training-standard-demo.morrissportssites.workers.dev/" data-bar="morris-soccer-training-standard" data-title="Same site, look 2: multi-page" data-desc="The same business across 5 pages, with a photo gallery, video, events page and booking calendar.">
+              <span class="show__n">02</span>
+              <span class="show__label"><strong>Multi-page</strong><small>Morris Soccer Training</small></span>
+              <span class="show__bar" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="show__tab" role="tab" aria-selected="false" aria-controls="show-stage"
+              data-url="https://morris-soccer-training-plus-demo.morrissportssites.workers.dev/" data-bar="morris-soccer-training-plus" data-title="Same site, look 3: fully loaded" data-desc="The same business again, fully animated, with online payments, paid sign-ups and a newsletter.">
+              <span class="show__n">03</span>
+              <span class="show__label"><strong>Fully loaded</strong><small>Morris Soccer Training</small></span>
+              <span class="show__bar" aria-hidden="true"></span>
+            </button>
+            <p class="show__group">Other businesses</p>
+            <button type="button" class="show__tab" role="tab" aria-selected="false" aria-controls="show-stage"
+              data-url="https://ascent-hr-partners.morrissportssites.workers.dev/" data-bar="ascent-hr-partners" data-title="Ascent HR Partners" data-desc="A professional services site for an HR consulting firm. Demo with sample content.">
+              <span class="show__n">04</span>
+              <span class="show__label"><strong>HR consulting</strong><small>Ascent HR Partners</small></span>
+              <span class="show__bar" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="show__tab" role="tab" aria-selected="false" aria-controls="show-stage"
+              data-url="https://guardian-home-watch.morrissportssites.workers.dev/" data-bar="guardian-home-watch" data-title="Guardian Home Watch" data-desc="A local home-watch service site built to earn trust fast. Demo with sample content.">
+              <span class="show__n">05</span>
+              <span class="show__label"><strong>Home-watch service</strong><small>Guardian Home Watch</small></span>
+              <span class="show__bar" aria-hidden="true"></span>
+            </button>
           </div>
 
-          <article class="project">
-            <a class="project__frame" href="https://morris-soccer-training.morrissportssites.workers.dev/" target="_blank" rel="noopener">
+          <div class="show__stage" id="show-stage" role="tabpanel">
+            <a class="show__frame" href="https://morris-soccer-training.morrissportssites.workers.dev/" target="_blank" rel="noopener" aria-label="Open Same site, look 1: clean and simple live">
               <div class="browser">
-                <div class="browser__bar"><i></i><i></i><i></i><span>morris-soccer-training</span></div>
+                <div class="browser__bar"><i></i><i></i><i></i><span class="show__url">morris-soccer-training</span><em class="show__open">Open live</em></div>
                 <div class="browser__screen">
-                  <div class="browser__fallback">Morris Soccer Training: clean and simple</div>
-                  <iframe src="https://morris-soccer-training.morrissportssites.workers.dev/" title="Morris Soccer Training: clean and simple preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                  <div class="browser__fallback">Same site, look 1: clean and simple</div>
+                  <iframe data-src="https://morris-soccer-training.morrissportssites.workers.dev/" title="Demo site preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                  <div class="show__wipe" aria-hidden="true"></div>
                 </div>
               </div>
             </a>
-            <div class="project__info">
-              <span class="project__num" aria-hidden="true">01 / 05</span>
+            <div class="show__info">
               <div>
-                <h3>Same site, look 1: clean and simple</h3>
-                <p>Morris Soccer Training as one scrolling page with a contact form, FAQ, reviews, map and click-to-call.</p>
-                <div class="project__links">
-                  <a class="link" href="https://morris-soccer-training.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit demo</a>
-                </div>
+                <h3 class="show__title">Same site, look 1: clean and simple</h3>
+                <p class="show__desc">Morris Soccer Training as one scrolling page with a contact form, FAQ, reviews, map and click-to-call.</p>
               </div>
+              <a class="btn show__go" href="https://morris-soccer-training.morrissportssites.workers.dev/" target="_blank" rel="noopener"><span class="btn__label" data-text="Visit live site">Visit live site</span></a>
             </div>
-          </article>
-
-          <article class="project">
-            <a class="project__frame" href="https://morris-soccer-training-standard-demo.morrissportssites.workers.dev/" target="_blank" rel="noopener">
-              <div class="browser">
-                <div class="browser__bar"><i></i><i></i><i></i><span>morris-soccer-training-standard</span></div>
-                <div class="browser__screen">
-                  <div class="browser__fallback">Morris Soccer Training: multi-page</div>
-                  <iframe src="https://morris-soccer-training-standard-demo.morrissportssites.workers.dev/" title="Morris Soccer Training: multi-page preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-                </div>
-              </div>
-            </a>
-            <div class="project__info">
-              <span class="project__num" aria-hidden="true">02 / 05</span>
-              <div>
-                <h3>Same site, look 2: multi-page</h3>
-                <p>The same business across 5 pages, with a photo gallery, video, events page and booking calendar.</p>
-                <div class="project__links">
-                  <a class="link" href="https://morris-soccer-training-standard-demo.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit demo</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <a class="project__frame" href="https://morris-soccer-training-plus-demo.morrissportssites.workers.dev/" target="_blank" rel="noopener">
-              <div class="browser">
-                <div class="browser__bar"><i></i><i></i><i></i><span>morris-soccer-training-plus</span></div>
-                <div class="browser__screen">
-                  <div class="browser__fallback">Morris Soccer Training: fully loaded</div>
-                  <iframe src="https://morris-soccer-training-plus-demo.morrissportssites.workers.dev/" title="Morris Soccer Training: fully loaded preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-                </div>
-              </div>
-            </a>
-            <div class="project__info">
-              <span class="project__num" aria-hidden="true">03 / 05</span>
-              <div>
-                <h3>Same site, look 3: fully loaded</h3>
-                <p>The same business again, fully animated, with online payments, paid sign-ups and a newsletter.</p>
-                <div class="project__links">
-                  <a class="link" href="https://morris-soccer-training-plus-demo.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit demo</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <a class="project__frame" href="https://ascent-hr-partners.morrissportssites.workers.dev/" target="_blank" rel="noopener">
-              <div class="browser">
-                <div class="browser__bar"><i></i><i></i><i></i><span>ascent-hr-partners</span></div>
-                <div class="browser__screen">
-                  <div class="browser__fallback">Ascent HR Partners demo</div>
-                  <iframe src="https://ascent-hr-partners.morrissportssites.workers.dev/" title="Ascent HR Partners demo preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-                </div>
-              </div>
-            </a>
-            <div class="project__info">
-              <span class="project__num" aria-hidden="true">04 / 05</span>
-              <div>
-                <h3>Ascent HR Partners</h3>
-                <p>A professional services site for an HR consulting firm. Demo with sample content.</p>
-                <div class="project__links">
-                  <a class="link" href="https://ascent-hr-partners.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit demo</a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="project">
-            <a class="project__frame" href="https://guardian-home-watch.morrissportssites.workers.dev/" target="_blank" rel="noopener">
-              <div class="browser">
-                <div class="browser__bar"><i></i><i></i><i></i><span>guardian-home-watch</span></div>
-                <div class="browser__screen">
-                  <div class="browser__fallback">Guardian Home Watch demo</div>
-                  <iframe src="https://guardian-home-watch.morrissportssites.workers.dev/" title="Guardian Home Watch demo preview" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
-                </div>
-              </div>
-            </a>
-            <div class="project__info">
-              <span class="project__num" aria-hidden="true">05 / 05</span>
-              <div>
-                <h3>Guardian Home Watch</h3>
-                <p>A local home-watch service site built to earn trust fast. Demo with sample content.</p>
-                <div class="project__links">
-                  <a class="link" href="https://guardian-home-watch.morrissportssites.workers.dev/" target="_blank" rel="noopener">Visit demo</a>
-                </div>
-              </div>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -434,6 +381,7 @@
 
   <script src="assets/js/vendor/gsap.min.js"></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/hero-gl.js"></script>
   <script src="assets/js/main.js"></script>
   <!-- Cal.com inline booking calendar -->
   <script>
